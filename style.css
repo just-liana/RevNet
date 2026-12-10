@@ -27,7 +27,7 @@ body {
 
     /* Hauteur de l'en-tête */
     width: 100%;
-    min-height: 830px;
+    min-height: 930px;
 
     /* Image géométrique en arrière-plan */
     background-image: url("fond-geometrique.png");
