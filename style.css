@@ -23,49 +23,33 @@ body {
 /* ================================================== */
 
 .hero {
-    /* Positionnement de l'en-tête */
     position: relative;
 
-    /* Hauteur minimale */
+    /* Hauteur de l'en-tête */
+    width: 100%;
     min-height: 830px;
 
-    /* Dégradé du bleu nuit vers le bleu */
-    background: linear-gradient(
-        110deg,
-        #020d20 0%,
-        #082750 55%,
-        #104a9a 100%
-    );
+    /* Image géométrique en arrière-plan */
+    background-image: url("fond-geometrique.png");
+
+    /* L'image couvre toute la surface */
+    background-size: cover;
+
+    /* Positionnement de l'image */
+    background-position: center;
+    background-repeat: no-repeat;
 
     /* Couleur du texte */
     color: white;
+
+    /* Police d'écriture */
+    font-family: 'Poppins', sans-serif;
 
     /* Cache les éléments qui dépassent */
     overflow: hidden;
 
     /* Coins légèrement arrondis */
     border-radius: 12px;
-}
-
-
-/* ================================================== */
-/*             ARRIÈRE-PLAN GÉOMÉTRIQUE               */
-/* ================================================== */
-
-.geometric-background {
-    /* Positionnement sur toute la surface de l'en-tête */
-    position: absolute;
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 100%;
-
-    /* Placement derrière les textes */
-    z-index: 0;
-
-    /* Le SVG ne bloque pas les clics */
-    pointer-events: none;
 }
 
 
@@ -162,20 +146,19 @@ body {
 
 /* Grand titre principal */
 .hero-content h1 {
-    font-size: 76px;
+    font-size: 90px;
     font-weight: 800;
     line-height: 1.1;
-    margin-bottom: 15px;
     color: white;
 }
 
 
 /* Sous-titre */
 .hero-content h2 {
-    font-size: 25px;
+    font-size: 30px;
     font-weight: 400;
-    margin-bottom: 25px;
     color: #dceaff;
+    margin-bottom: 25px;
 }
 
 
@@ -183,7 +166,7 @@ body {
 .hero-description {
     font-size: 15px;
     line-height: 1.8;
-    color: #c5d5eb;
+    color: #e0eaff;
     max-width: 560px;
     margin-bottom: 35px;
 }
@@ -194,13 +177,13 @@ body {
 /* ================================================== */
 
 .btn-primary {
-    /* Permet de gérer les dimensions du bouton */
+    /* Gestion des dimensions du bouton */
     display: inline-block;
 
     /* Espacement intérieur */
     padding: 15px 28px;
 
-    /* Bordure blanche */
+    /* Bordure blanche arrondie */
     border: 2px solid white;
     border-radius: 35px;
 
@@ -386,7 +369,7 @@ footer {
 
     /* Réduction du titre */
     .hero-content h1 {
-        font-size: 60px;
+        font-size: 65px;
     }
 
     /* Réduction de l'espacement des liens */
@@ -411,6 +394,7 @@ footer {
     /* En-tête */
     .hero {
         min-height: 750px;
+        background-position: 60% center;
     }
 
     /* Navigation verticale */
@@ -437,12 +421,12 @@ footer {
 
     /* Taille du grand titre */
     .hero-content h1 {
-        font-size: 46px;
+        font-size: 50px;
     }
 
     /* Taille du sous-titre */
     .hero-content h2 {
-        font-size: 20px;
+        font-size: 21px;
     }
 
     /* Taille de la description */
