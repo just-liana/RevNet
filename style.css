@@ -1,452 +1,942 @@
 
-/* ================================================== */
-/*                  RÉGLAGES GÉNÉRAUX                */
-/* ================================================== */
+/* ===================================================== */
+/*                 CONFIGURATION GÉNÉRALE                */
+/* ===================================================== */
 
-/* Suppression des marges et uniformisation des dimensions */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Apparence générale du site */
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Poppins', sans-serif;
-    background-color: #f5f7fc;
-    color: #17233c;
+    background: #f2f6fc;
+    color: #07152d;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
 
-/* ================================================== */
-/*                  EN-TÊTE PRINCIPAL                 */
-/* ================================================== */
+/* ===================================================== */
+/*                       EN-TÊTE                         */
+/* ===================================================== */
 
 .hero {
     position: relative;
+    min-height: 820px;
+    height: auto;
+    overflow: hidden;
 
-    /* Hauteur de l'en-tête */
-    width: 100%;
-    min-height: 930px;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(2, 13, 32, 0.88),
+            rgba(3, 35, 83, 0.42)
+        ),
+        url("fond-geometrique.png");
 
-    /* Image géométrique en arrière-plan */
-    background-image: url("fond-geometrique.png");
-
-    /* L'image couvre toute la surface */
     background-size: cover;
-
-    /* Positionnement de l'image */
     background-position: center;
     background-repeat: no-repeat;
 
-    /* Couleur du texte */
     color: white;
-
-    /* Police d'écriture */
-    font-family: 'Poppins', sans-serif;
-
-    /* Cache les éléments qui dépassent */
-    overflow: hidden;
-
-    /* Coins légèrement arrondis */
-    border-radius: 12px;
+    border-radius: 0 0 18px 18px;
 }
 
 
-/* ================================================== */
-/*                  BARRE DE NAVIGATION               */
-/* ================================================== */
+/* ===================================================== */
+/*                  BARRE DE NAVIGATION                  */
+/* ===================================================== */
 
 .navbar {
-    /* Organisation horizontale */
-    display: flex;
+    position: relative;
+    z-index: 5;
 
-    /* Logo à gauche et liens à droite */
+    width: 100%;
+    padding: 27px 7%;
+
+    display: flex;
     justify-content: space-between;
     align-items: center;
 
-    /* Espacement intérieur */
-    padding: 35px 7%;
-
-    /* Placement au premier plan */
-    position: relative;
-    z-index: 2;
-
-    background: transparent;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    background: rgba(3, 15, 36, 0.25);
+    backdrop-filter: blur(8px);
 }
 
-
-/* Logo du site */
 .logo {
-    font-size: 25px;
-    font-weight: 700;
-    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+
     color: white;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
 }
 
-/* Couleur du mot REVISION */
 .logo span {
-    color: #4388ff;
+    color: #56a0ff;
 }
 
+.logo small {
+    color: #a8c9f5;
+    font-size: 12px;
+    margin-left: 8px;
+    letter-spacing: 1px;
+}
 
-/* Liste des liens de navigation */
 .nav-links {
     display: flex;
-    gap: 45px;
+    align-items: center;
+    gap: 42px;
+
     list-style: none;
 }
 
-
-/* Apparence des liens */
 .nav-links a {
-    text-decoration: none;
-    color: white;
-    font-size: 15px;
-    font-weight: 500;
+    color: #e4edfc;
+    font-size: 13px;
+    font-weight: 600;
     transition: 0.3s;
 }
 
-/* Effet au survol des liens */
 .nav-links a:hover,
 .nav-links a.active {
-    color: #42a5ff;
+    color: #60aaff;
 }
 
 
-/* ================================================== */
-/*                  CONTENU DE L'EN-TÊTE              */
-/* ================================================== */
+/* ===================================================== */
+/*                    CONTENU HERO                      */
+/* ===================================================== */
 
 .hero-content {
-    /* Positionnement au premier plan */
     position: relative;
     z-index: 2;
 
-    /* Décalage par rapport au bord gauche */
-    margin-left: 7%;
+    max-width: 850px;
 
-    /* Espacement au-dessus du contenu */
-    margin-top: 110px;
+    margin-left: 9%;
+    margin-top: 125px;
 
-    /* Largeur maximale du texte */
-    max-width: 650px;
+    padding-bottom: 100px;
 }
 
+.hero-subtitle {
+    color: #62aaff;
 
-/* Petit texte supérieur */
-.subtitle {
-    color: #42a5ff;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+
+    margin-bottom: 22px;
 }
 
-
-/* Grand titre principal */
 .hero-content h1 {
-    font-size: 90px;
-    font-weight: 800;
-    line-height: 1.1;
-    color: white;
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 1.02;
+
+    font-weight: 900;
+    letter-spacing: -4px;
 }
 
+.hero-content h1 span {
+    color: #65aaff;
+    font-style: italic;
+}
 
-/* Sous-titre */
 .hero-content h2 {
-    font-size: 30px;
-    font-weight: 400;
-    color: #dceaff;
-    margin-bottom: 25px;
+    margin-top: 24px;
+
+    font-size: 20px;
+    font-weight: 500;
+    color: #edf5ff;
 }
 
-
-/* Description de l'en-tête */
 .hero-description {
-    font-size: 15px;
-    line-height: 1.8;
-    color: #e0eaff;
-    max-width: 560px;
-    margin-bottom: 35px;
+    max-width: 650px;
+
+    margin-top: 20px;
+
+    color: #c4d5ed;
+    font-size: 14px;
+    line-height: 1.9;
 }
 
 
-/* ================================================== */
-/*                       BOUTON                       */
-/* ================================================== */
+/* ===================================================== */
+/*                       BOUTON                          */
+/* ===================================================== */
 
 .btn-primary {
-    /* Gestion des dimensions du bouton */
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
 
-    /* Espacement intérieur */
-    padding: 15px 28px;
+    margin-top: 35px;
+    padding: 16px 27px;
 
-    /* Bordure blanche arrondie */
-    border: 2px solid white;
-    border-radius: 35px;
+    border-radius: 50px;
 
-    /* Apparence du texte */
-    color: white;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
+    background: #ffffff;
+    color: #092044;
 
-    /* Animation au survol */
+    font-size: 12px;
+    font-weight: 800;
+
     transition: 0.3s;
 }
 
+.btn-primary span {
+    color: #1683ff;
+    font-size: 19px;
+}
 
-/* Effet lorsque la souris passe sur le bouton */
 .btn-primary:hover {
-    background-color: white;
-    color: #0a3470;
-    transform: translateY(-3px);
-}
-
-
-/* ================================================== */
-/*                SECTION PRÉSENTATION                */
-/* ================================================== */
-
-.presentation {
-    padding: 100px 8%;
-}
-
-
-/* Conteneur du titre de présentation */
-.section-title {
-    text-align: center;
-    max-width: 650px;
-    margin: 0 auto 60px;
-}
-
-
-/* Petit titre bleu */
-.section-subtitle {
-    color: #4388ff;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-}
-
-
-/* Grand titre de la présentation */
-.section-title h2 {
-    font-size: 36px;
-    margin-bottom: 18px;
-}
-
-
-/* Description de la présentation */
-.section-title > p:last-child {
-    color: #68758d;
-    line-height: 1.7;
-}
-
-
-/* ================================================== */
-/*                 CARTES DE PRÉSENTATION             */
-/* ================================================== */
-
-.cards-container {
-    /* Organisation des cartes en grille */
-    display: grid;
-
-    /* Trois colonnes de même largeur */
-    grid-template-columns: repeat(3, 1fr);
-
-    /* Espacement entre les cartes */
-    gap: 25px;
-}
-
-
-/* Apparence générale des cartes */
-.card {
-    background-color: white;
-    padding: 35px;
-    border-radius: 12px;
-
-    /* Ombre légère sous les cartes */
-    box-shadow: 0 8px 30px rgba(16, 27, 53, 0.06);
-
-    /* Animation */
-    transition: 0.3s;
-}
-
-
-/* Effet au survol des cartes */
-.card:hover {
-    transform: translateY(-8px);
-
-    box-shadow: 0 15px 35px rgba(16, 27, 53, 0.12);
-}
-
-
-/* Icônes des cartes */
-.card-icon {
-    font-size: 35px;
-    margin-bottom: 25px;
-}
-
-
-/* Titres des cartes */
-.card h3 {
-    font-size: 21px;
-    margin-bottom: 18px;
-}
-
-
-/* Paragraphes des cartes */
-.card p {
-    color: #68758d;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-
-/* ================================================== */
-/*                   SECTION SISR                     */
-/* ================================================== */
-
-.sisr-section {
-    background-color: #101b35;
+    background: #378cff;
     color: white;
-    padding: 90px 8%;
+    transform: translateY(-4px);
+}
+
+.btn-primary:hover span {
+    color: white;
 }
 
 
-/* Conteneur du texte SISR */
-.sisr-content {
+/* ===================================================== */
+/*                DÉCORATIONS DE L'EN-TÊTE               */
+/* ===================================================== */
+
+.hero-decoration {
+    position: absolute;
+    z-index: 1;
+
+    border: 1px solid rgba(73, 158, 255, 0.45);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+.hero-decoration-one {
+    width: 250px;
+    height: 250px;
+
+    right: 12%;
+    top: 20%;
+
+    box-shadow: 0 0 50px rgba(0, 115, 255, 0.15);
+}
+
+.hero-decoration-two {
+    width: 120px;
+    height: 120px;
+
+    right: 32%;
+    bottom: 10%;
+
+    border-color: rgba(0, 190, 255, 0.35);
+}
+
+.scroll-indicator {
+    position: absolute;
+    z-index: 2;
+
+    bottom: 25px;
+    right: 7%;
+
+    color: #a8c9f5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.scroll-indicator span {
+    color: #5daaff;
+    margin-left: 10px;
+    font-size: 18px;
+}
+
+
+/* ===================================================== */
+/*              SECTION DES ESPACES DE RÉVISION          */
+/* ===================================================== */
+
+.learning-section {
+    padding: 100px 7% 90px;
+    background: #f2f6fc;
+}
+
+.section-heading {
+    text-align: center;
+    margin: 0 auto 50px;
     max-width: 750px;
 }
 
+.section-subtitle {
+    color: #1682dc;
 
-/* Titre de la section SISR */
-.sisr-content h2 {
-    font-size: 35px;
-    line-height: 1.4;
-    margin-bottom: 25px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 4vw, 43px);
+    line-height: 1.2;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    color: #07152d;
+}
+
+.section-heading h2 span {
+    color: #1682dc;
+}
+
+.section-description {
+    margin-top: 15px;
+    color: #65748b;
+    font-size: 14px;
 }
 
 
-/* Description de la section SISR */
-.sisr-content > p:last-child {
-    color: #cbd4e6;
+/* ===================================================== */
+/*                     CARTES COURS / QUIZ               */
+/* ===================================================== */
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+
+    max-width: 1250px;
+    margin: auto;
+}
+
+.feature-card {
+    position: relative;
+
+    min-height: 285px;
+
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    border-radius: 15px;
+    overflow: hidden;
+
+    color: white;
+
+    box-shadow: 0 12px 30px rgba(10, 40, 80, 0.12);
+
+    transition: 0.3s;
+}
+
+.course-card {
+    background:
+        linear-gradient(120deg, #061a37, #103d75);
+}
+
+.quiz-card {
+    background:
+        linear-gradient(120deg, #0b274b, #1260a9);
+}
+
+.feature-card::after {
+    content: "";
+    position: absolute;
+
+    width: 210px;
+    height: 210px;
+
+    right: -70px;
+    bottom: -100px;
+
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 25px rgba(255,255,255,0.03),
+        0 0 0 50px rgba(255,255,255,0.02);
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(10, 40, 80, 0.22);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-number {
+    color: #80bdff;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.card-icon {
+    font-size: 42px;
+}
+
+.card-content {
+    max-width: 470px;
+}
+
+.card-content h3 {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: #d0e0f6;
+    font-size: 13px;
     line-height: 1.8;
-    font-size: 16px;
+}
+
+.card-link {
+    position: relative;
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    width: fit-content;
+
+    margin-top: 25px;
+    padding: 11px 20px;
+
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 30px;
+
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.card-link:hover {
+    background: white;
+    color: #092044;
+}
+
+.card-link span {
+    font-size: 17px;
 }
 
 
-/* ================================================== */
-/*                     PIED DE PAGE                   */
-/* ================================================== */
+/* ===================================================== */
+/*                     CARTE LABS                        */
+/* ===================================================== */
 
-footer {
-    background-color: #0b1429;
-    color: #aab5c9;
+.labs-card {
+    position: relative;
 
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
-    padding: 25px;
+    gap: 25px;
 
+    max-width: 1250px;
+    min-height: 145px;
+
+    margin: 25px auto 0;
+    padding: 25px 35px;
+
+    border-radius: 15px;
+
+    background: #08182d;
+    color: white;
+
+    overflow: hidden;
+}
+
+.labs-label {
+    color: #65aaff;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.labs-label span {
+    display: inline-block;
+
+    margin-left: 12px;
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    background: rgba(67, 151, 255, 0.17);
+    color: #8fc4ff;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.labs-content h3 {
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+.labs-content > p:last-child {
+    margin-top: 5px;
+    color: #c2d1e6;
     font-size: 13px;
 }
 
+.labs-action {
+    position: relative;
+    z-index: 2;
+}
 
-/* ================================================== */
-/*                   VERSION TABLETTE                 */
-/* ================================================== */
+.labs-action a {
+    color: #8fc4ff;
+    font-size: 14px;
+    font-weight: 700;
 
+    border-bottom: 2px solid #438fff;
+    padding-bottom: 8px;
+
+    transition: 0.3s;
+}
+
+.labs-action a:hover {
+    color: white;
+}
+
+.labs-icon {
+    font-size: 55px;
+    opacity: 0.8;
+}
+
+
+/* ===================================================== */
+/*                  SECTION À PROPOS                    */
+/* ===================================================== */
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+    gap: 60px;
+
+    padding: 100px 10%;
+
+    background: white;
+}
+
+.about-content h2 {
+    max-width: 600px;
+
+    color: #07152d;
+
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.2;
+
+    font-weight: 900;
+}
+
+.about-content h2 span {
+    color: #1682dc;
+}
+
+.about-content > p:last-of-type {
+    max-width: 570px;
+
+    margin-top: 25px;
+
+    color: #65748b;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.text-link {
+    display: inline-block;
+
+    margin-top: 28px;
+
+    color: #167fe0;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.text-link span {
+    margin-left: 7px;
+}
+
+
+/* Illustration réseau */
+.about-visual {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 350px;
+
+    border-radius: 20px;
+
+    background:
+        radial-gradient(circle, #123f78, #06172e);
+    overflow: hidden;
+}
+
+.network-circle {
+    position: absolute;
+
+    border: 1px solid rgba(100, 177, 255, 0.45);
+    border-radius: 50%;
+}
+
+.circle-one {
+    width: 160px;
+    height: 160px;
+}
+
+.circle-two {
+    width: 250px;
+    height: 250px;
+}
+
+.circle-three {
+    width: 340px;
+    height: 340px;
+}
+
+.network-center {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.network-center span {
+    color: #91c9ff;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.network-center strong {
+    color: white;
+    font-size: 55px;
+    font-weight: 900;
+}
+
+.network-label {
+    position: absolute;
+
+    padding: 7px 12px;
+
+    border: 1px solid #438fff;
+    border-radius: 20px;
+
+    background: #0c2d54;
+    color: white;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.label-one {
+    top: 18%;
+    left: 10%;
+}
+
+.label-two {
+    top: 20%;
+    right: 8%;
+}
+
+.label-three {
+    bottom: 15%;
+    left: 38%;
+}
+
+
+/* ===================================================== */
+/*                     PIED DE PAGE                     */
+/* ===================================================== */
+
+.footer {
+    padding: 60px 7% 20px;
+
+    background: #040e1d;
+    color: white;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+
+    gap: 45px;
+
+    padding-bottom: 45px;
+}
+
+.footer-brand p {
+    margin-top: 15px;
+
+    color: #a9bad1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.footer-column,
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-column h4,
+.footer-contact h4 {
+    margin-bottom: 8px;
+
+    color: #64aaff;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.footer-column a {
+    color: #c2cfe0;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: #63aaff;
+}
+
+.footer-contact a {
+    color: #75b7ff;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255,255,255,0.18);
+
+    color: #a9bad1;
+    font-size: 10px;
+}
+
+.footer-bottom span {
+    color: #65aaff;
+    font-size: 17px;
+}
+
+
+/* ===================================================== */
+/*                  PAGE MAINTENANCE                    */
+/* ===================================================== */
+
+.maintenance-page {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(rgba(2, 13, 32, 0.92), rgba(3, 35, 83, 0.85)),
+        url("fond-geometrique.png") center / cover no-repeat;
+
+    color: white;
+}
+
+.maintenance-page .logo {
+    margin-bottom: 60px;
+}
+
+.maintenance-icon {
+    font-size: 55px;
+    margin-bottom: 25px;
+}
+
+.maintenance-page h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 900;
+}
+
+.maintenance-page h1 span {
+    color: #65aaff;
+}
+
+.maintenance-page p {
+    max-width: 550px;
+
+    margin-top: 20px;
+
+    color: #c5d5eb;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.maintenance-page .btn-primary {
+    margin-top: 35px;
+}
+
+
+/* ===================================================== */
+/*                       RESPONSIVE                      */
+/* ===================================================== */
+
+/* Tablettes */
 @media screen and (max-width: 900px) {
 
-    /* Réduction de la hauteur de l'en-tête */
     .hero {
-        min-height: 750px;
+        min-height: 760px;
     }
 
-    /* Réduction du titre */
-    .hero-content h1 {
-        font-size: 65px;
+    .hero-content {
+        margin-left: 7%;
+        margin-right: 7%;
+        margin-top: 120px;
     }
 
-    /* Réduction de l'espacement des liens */
-    .nav-links {
-        gap: 25px;
+    .about-section {
+        grid-template-columns: 1fr;
     }
 
-    /* Deux cartes par ligne */
-    .cards-container {
+    .footer-top {
         grid-template-columns: repeat(2, 1fr);
     }
 
 }
 
 
-/* ================================================== */
-/*                   VERSION MOBILE                   */
-/* ================================================== */
-
+/* Téléphones */
 @media screen and (max-width: 600px) {
 
-    /* En-tête */
     .hero {
-        min-height: 750px;
-        background-position: 60% center;
+        min-height: 760px;
+        background-position: 58% center;
     }
 
-    /* Navigation verticale */
     .navbar {
-        flex-direction: column;
-        gap: 25px;
-        padding: 25px 5%;
+        padding: 22px 5%;
+        flex-wrap: wrap;
+        gap: 20px;
     }
 
-    /* Espacement des liens */
+    .logo {
+        font-size: 21px;
+    }
+
     .nav-links {
         gap: 18px;
     }
 
-    /* Taille des liens */
     .nav-links a {
+        font-size: 10px;
+    }
+
+    .hero-content {
+        margin: 105px 6% 0;
+        padding-bottom: 110px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(39px, 11vw, 58px);
+        letter-spacing: -2px;
+    }
+
+    .hero-content h2 {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .hero-description {
         font-size: 12px;
     }
 
-    /* Position du contenu */
-    .hero-content {
-        margin: 80px 7% 0;
+    .learning-section {
+        padding: 75px 6%;
     }
 
-    /* Taille du grand titre */
-    .hero-content h1 {
-        font-size: 50px;
+    .section-heading h2 {
+        font-size: 29px;
     }
 
-    /* Taille du sous-titre */
-    .hero-content h2 {
-        font-size: 21px;
-    }
-
-    /* Taille de la description */
-    .hero-description {
-        font-size: 14px;
-    }
-
-    /* Une seule carte par ligne */
     .cards-container {
         grid-template-columns: 1fr;
     }
 
-    /* Réduction des espacements */
-    .presentation {
-        padding: 70px 7%;
+    .feature-card {
+        min-height: 270px;
+        padding: 25px;
     }
 
-    /* Réduction du titre SISR */
-    .sisr-content h2 {
-        font-size: 27px;
+    .card-content h3 {
+        font-size: 23px;
+    }
+
+    .labs-card {
+        flex-wrap: wrap;
+        padding: 25px;
+    }
+
+    .labs-content {
+        width: 100%;
+    }
+
+    .labs-icon {
+        font-size: 38px;
+    }
+
+    .about-section {
+        padding: 70px 7%;
+        gap: 35px;
+    }
+
+    .about-visual {
+        min-height: 280px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        line-height: 1.8;
     }
 
 }
