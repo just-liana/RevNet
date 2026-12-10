@@ -26,71 +26,59 @@
     <!--                  EN-TÊTE PRINCIPAL                  -->
     <!-- ================================================== -->
 
-    <header class="hero">
 
-        <!-- Arrière-plan géométrique créé en SVG -->
-        <svg class="geometric-background"
-             viewBox="0 0 1600 850"
-             preserveAspectRatio="xMidYMid slice"
-             xmlns="http://www.w3.org/2000/svg">
+<!-- ================= EN-TÊTE PRINCIPAL ================= -->
 
-            <!-- Définition d'un dégradé bleu -->
-            <defs>
-                <linearGradient id="blueGradient">
-                    <stop offset="0%" stop-color="#0066ff"/>
-                    <stop offset="100%" stop-color="#00bfff"/>
-                </linearGradient>
-            </defs>
+        <header class="hero">
+        
+            <!-- Barre de navigation -->
+            <nav class="navbar">
+        
+                <!-- Logo -->
+                <div class="logo">
+                    <span>REVISION</span> SIO
+                </div>
+        
+                <!-- Liens de navigation -->
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">ACCUEIL</a></li>
+                    <li><a href="cours.html">COURS</a></li>
+                    <li><a href="quizz.html">QUIZZ</a></li>
+                </ul>
+        
+            </nav>
+        
+        
+            <!-- Contenu principal de l'en-tête -->
+            <div class="hero-content">
+        
+                <p class="subtitle">
+                    ESPACE DE RÉVISION • BTS SIO SISR
+                </p>
+        
+                <h1>
+                    Apprends.
+                </h1>
+        
+                <h2>
+                    Comprends. Réussis.
+                </h2>
+        
+                <p class="hero-description">
+                    Bienvenue sur ton espace de révision dédié au BTS SIO
+                    option SISR. Retrouve des cours, des fiches de révision
+                    et des quiz pour développer tes compétences en systèmes,
+                    réseaux et cybersécurité.
+                </p>
+        
+                <a href="cours.html" class="btn-primary">
+                    DÉCOUVRIR LES COURS
+                </a>
+        
+            </div>
+        
+        </header>
 
-            <!-- Triangles décoratifs -->
-            <g opacity="0.35">
-
-                <polygon points="1000,150 1200,80 1300,300"
-                         fill="url(#blueGradient)"/>
-
-                <polygon points="1250,350 1450,180 1500,450"
-                         fill="#087cff"/>
-
-                <polygon points="800,500 1000,300 1150,550"
-                         fill="#0066cc"/>
-
-                <polygon points="100,300 250,150 400,400"
-                         fill="#087cff"/>
-
-                <polygon points="400,500 550,300 650,550"
-                         fill="#0055bb"/>
-
-            </g>
-
-            <!-- Lignes reliant les différentes formes -->
-            <g fill="none" stroke="#168bff"
-               stroke-width="2" opacity="0.65">
-
-                <path d="M0 400 L250 150 L450 300 L600 100"/>
-                <path d="M250 150 L350 450 L550 300 L700 500"/>
-                <path d="M800 500 L1000 300 L1200 450 L1450 180"/>
-                <path d="M1000 300 L1100 650 L1350 500 L1600 600"/>
-                <path d="M800 700 L1000 500 L1250 750 L1600 650"/>
-                <path d="M1100 650 L1200 450 L1450 180"/>
-                <path d="M0 600 L250 450 L450 650 L700 500"/>
-                <path d="M450 300 L800 500 L1000 300"/>
-                <path d="M1200 450 L1350 500 L1600 350"/>
-
-            </g>
-
-            <!-- Points lumineux aux intersections -->
-            <g fill="#00bfff">
-
-                <circle cx="250" cy="150" r="4"/>
-                <circle cx="450" cy="300" r="4"/>
-                <circle cx="1000" cy="300" r="4"/>
-                <circle cx="1200" cy="450" r="4"/>
-                <circle cx="1350" cy="500" r="4"/>
-                <circle cx="1100" cy="650" r="4"/>
-
-            </g>
-
-        </svg>
 
 
         <!-- ================= NAVIGATION ================= -->
