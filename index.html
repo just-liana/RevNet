@@ -3,299 +3,328 @@
 <html lang="fr">
 
 <head>
-
-    <!-- ================================================== -->
-    <!--              CONFIGURATION DE LA PAGE              -->
-    <!-- ================================================== -->
-
-    <!-- Encodage permettant d'afficher correctement les accents -->
+    <!-- Configuration générale -->
     <meta charset="UTF-8">
-
-    <!-- Adaptation de la page aux téléphones et tablettes -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Description du site pour les moteurs de recherche -->
-    <meta name="description" content="Site de révision pour les étudiants en BTS SIO option SISR. Retrouvez des cours, des fiches de révision et des quiz.">
+    <meta name="description"
+        content="Plateforme de révision dédiée au BTS SIO option SISR : cours, quiz et entraînements.">
 
-    <!-- Titre affiché dans l'onglet du navigateur -->
-    <title>Révision BTS SIO - SISR</title>
+    <title>Révision BTS SIO | SISR</title>
 
-
-    <!-- ================================================== -->
-    <!--                  POLICE D'ÉCRITURE                  -->
-    <!-- ================================================== -->
-
-    <!-- Connexion aux serveurs de Google Fonts -->
+    <!-- Police Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- Importation de la police Poppins -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
 
-
-    <!-- ================================================== -->
-    <!--                  FICHIER CSS                        -->
-    <!-- ================================================== -->
-
-    <!-- Liaison avec le fichier style.css -->
+    <!-- Feuille de style -->
     <link rel="stylesheet" href="style.css">
-
 </head>
-
 
 <body>
 
-
-    <!-- ================================================== -->
-    <!--                  EN-TÊTE PRINCIPAL                  -->
-    <!-- ================================================== -->
+    <!-- ================================================= -->
+    <!--                    EN-TÊTE                        -->
+    <!-- ================================================= -->
 
     <header class="hero">
 
-
-        <!-- ================= BARRE DE NAVIGATION ================= -->
-
+        <!-- Barre de navigation -->
         <nav class="navbar">
 
-            <!-- Logo du site -->
-            <div class="logo">
-                <span>REVISION</span> SIO
-            </div>
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <span>REVISION</span>SIO
+                <small>• SISR</small>
+            </a>
 
-
-            <!-- Liens permettant de naviguer sur le site -->
+            <!-- Navigation principale : uniquement 3 rubriques -->
             <ul class="nav-links">
-
-                <!-- Lien vers la page d'accueil -->
-                <li>
-                    <a href="index.html" class="active">ACCUEIL</a>
-                </li>
-
-                <!-- Lien vers la page des cours -->
-                <li>
-                    <a href="cours.html">COURS</a>
-                </li>
-
-                <!-- Lien vers la page des quiz -->
-                <li>
-                    <a href="quiz.html">QUIZ</a>
-                </li>
-
+                <li><a href="index.html" class="active">ACCUEIL</a></li>
+                <li><a href="maintenance.html?section=cours">COURS</a></li>
+                <li><a href="maintenance.html?section=quiz">QUIZZ</a></li>
             </ul>
 
         </nav>
 
-
-        <!-- ================= CONTENU DE L'EN-TÊTE ================= -->
-
+        <!-- Contenu principal de l'en-tête -->
         <div class="hero-content">
 
-            <!-- Petit texte de présentation -->
-            <p class="subtitle">
+            <p class="hero-subtitle">
                 ESPACE DE RÉVISION • BTS SIO SISR
             </p>
 
-
-            <!-- Grand titre principal de la page -->
             <h1>
-                Apprends. Teste. Progresse.
+                APPRENDS.<br>
+                <span>TESTE. PROGRESSE.</span>
             </h1>
 
-
-            <!-- Sous-titre de l'en-tête -->
             <h2>
                 Développe tes connaissances, entraîne-toi et avance à ton rythme.
             </h2>
 
-
-            <!-- Texte de présentation rapide du site -->
             <p class="hero-description">
-
                 Bienvenue sur ton espace de révision dédié au BTS SIO
-                option SISR. Retrouve des cours, des fiches de révision
-                et des quiz pour préparer tes examens et développer
-                tes compétences en systèmes, réseaux et cybersécurité.
-
+                option Solutions d'Infrastructure, Systèmes et Réseaux.
+                Retrouve des ressources pour apprendre, comprendre
+                et préparer tes examens.
             </p>
 
-
-            <!-- Bouton permettant d'accéder aux cours -->
-            <a href="cours.html" class="btn-primary">
-                DÉCOUVRIR LES COURS
+            <a href="#espaces" class="btn-primary">
+                EXPLORER LES RÉVISIONS <span>↗</span>
             </a>
 
         </div>
 
+        <!-- Élément décoratif -->
+        <div class="hero-decoration hero-decoration-one"></div>
+        <div class="hero-decoration hero-decoration-two"></div>
+
+        <!-- Indication de défilement -->
+        <a href="#espaces" class="scroll-indicator">
+            DÉCOUVRIR <span>↓</span>
+        </a>
+
     </header>
 
 
-
-    <!-- ================================================== -->
-    <!--                   CONTENU PRINCIPAL                -->
-    <!-- ================================================== -->
+    <!-- ================================================= -->
+    <!--                 CONTENU PRINCIPAL                 -->
+    <!-- ================================================= -->
 
     <main>
 
+        <!-- Présentation des espaces de révision -->
+        <section class="learning-section" id="espaces">
 
-        <!-- ================= PRÉSENTATION DU SITE ================= -->
+            <div class="section-heading">
 
-        <section class="presentation">
-
-
-            <!-- Titre et introduction de la section -->
-            <div class="section-title">
-
-                <!-- Petit titre de la section -->
                 <p class="section-subtitle">
-                    BIENVENUE SUR TON ESPACE
+                    TON ESPACE D'APPRENTISSAGE
                 </p>
 
-                <!-- Titre principal de la section -->
                 <h2>
-                    Pourquoi ce site ?
+                    CHOISIS TON PROCHAIN <span>DÉFI.</span>
                 </h2>
 
-                <!-- Présentation générale -->
-                <p>
-                    Un espace conçu pour t'accompagner tout au long
-                    de ta formation en BTS SIO et faciliter tes révisions.
+                <p class="section-description">
+                    Toutes les ressources nécessaires pour progresser
+                    dans ta formation BTS SIO SISR.
                 </p>
 
             </div>
 
 
-
-            <!-- ================= CARTES DE PRÉSENTATION ================= -->
-
-            <!-- Conteneur regroupant les trois cartes -->
+            <!-- Cartes des différentes rubriques -->
             <div class="cards-container">
 
+                <!-- CARTE COURS -->
+                <article class="feature-card course-card">
 
-                <!-- CARTE 1 : OBJECTIF DU SITE -->
+                    <div class="card-top">
+                        <span class="card-number">01 / COURS</span>
+                        <span class="card-icon">📚</span>
+                    </div>
 
-                <article class="card">
+                    <div class="card-content">
 
-                    <!-- Icône représentant l'objectif -->
-                    <div class="card-icon">🎯</div>
+                        <h3>Apprends les bases.</h3>
 
-                    <h3>
-                        Un objectif : réussir
-                    </h3>
+                        <p>
+                            Des cours et des fiches de révision pour
+                            maîtriser les systèmes, les réseaux et
+                            la cybersécurité.
+                        </p>
 
-                    <p>
-                        Ce site a été créé pour faciliter les révisions
-                        des étudiants en BTS SIO option SISR.
-                        Il permet de retrouver les notions importantes
-                        et de progresser à son rythme.
-                    </p>
+                    </div>
 
-                </article>
-
-
-
-                <!-- CARTE 2 : LES COURS -->
-
-                <article class="card">
-
-                    <!-- Icône représentant les cours -->
-                    <div class="card-icon">📚</div>
-
-                    <h3>
-                        Des cours accessibles
-                    </h3>
-
-                    <p>
-                        Retrouve des fiches de révision sur les
-                        différents domaines de l'infrastructure :
-                        réseaux, systèmes, virtualisation,
-                        cybersécurité et administration.
-                    </p>
+                    <a href="maintenance.html?section=cours" class="card-link">
+                        Découvrir les cours <span>↗</span>
+                    </a>
 
                 </article>
 
 
+                <!-- CARTE QUIZ -->
+                <article class="feature-card quiz-card">
 
-                <!-- CARTE 3 : LES QUIZ -->
+                    <div class="card-top">
+                        <span class="card-number">02 / QUIZZ</span>
+                        <span class="card-icon">🧠</span>
+                    </div>
 
-                <article class="card">
+                    <div class="card-content">
 
-                    <!-- Icône représentant les quiz -->
-                    <div class="card-icon">💡</div>
+                        <h3>Teste tes connaissances.</h3>
 
-                    <h3>
-                        Des quiz pour progresser
-                    </h3>
+                        <p>
+                            Entraîne-toi avec des questionnaires pour
+                            vérifier tes acquis et identifier
+                            tes points à améliorer.
+                        </p>
 
-                    <p>
-                        Teste tes connaissances grâce à des quiz
-                        interactifs. Identifie tes points faibles
-                        et entraîne-toi avant les examens.
-                    </p>
+                    </div>
+
+                    <a href="maintenance.html?section=quiz" class="card-link">
+                        Faire un quiz <span>↗</span>
+                    </a>
 
                 </article>
-
 
             </div>
+
+
+            <!-- CARTE LABS : FONCTIONNALITÉ FUTURE -->
+            <article class="labs-card">
+
+                <div class="labs-content">
+
+                    <p class="labs-label">
+                        03 / LABS
+                        <span>BIENTÔT DISPONIBLE</span>
+                    </p>
+
+                    <h3>Passe à la pratique.</h3>
+
+                    <p>
+                        Des exercices pratiques pour expérimenter
+                        et mettre tes connaissances en application.
+                    </p>
+
+                </div>
+
+                <div class="labs-action">
+                    <a href="maintenance.html?section=labs">
+                        Découvrir les Labs <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="labs-icon">⚗️</div>
+
+            </article>
 
         </section>
 
 
+        <!-- ================================================= -->
+        <!--                 PRÉSENTATION SISR                 -->
+        <!-- ================================================= -->
 
-        <!-- ================================================== -->
-        <!--                 PRÉSENTATION DE SISR               -->
-        <!-- ================================================== -->
+        <section class="about-section">
 
-        <section class="sisr-section">
+            <div class="about-content">
 
-
-            <!-- Conteneur du texte de présentation -->
-            <div class="sisr-content">
-
-                <!-- Petit titre de la section -->
                 <p class="section-subtitle">
-                    SPÉCIALITÉ SISR
+                    À PROPOS DE LA FORMATION
                 </p>
 
-
-                <!-- Titre de présentation -->
                 <h2>
-                    L'infrastructure informatique
-                    au cœur de ton apprentissage.
+                    LE MONDE DES <span>SYSTÈMES</span> ET DES RÉSEAUX.
                 </h2>
 
-
-                <!-- Description de la spécialité -->
                 <p>
-                    L'option Solutions d'Infrastructure, Systèmes et
-                    Réseaux te forme à installer, administrer et
-                    sécuriser les infrastructures informatiques
-                    des entreprises.
+                    Le BTS SIO option SISR forme des techniciens capables
+                    de concevoir, installer, administrer et sécuriser
+                    les infrastructures informatiques.
+
+                    Cette plateforme a été créée pour centraliser
+                    les ressources de révision et accompagner
+                    les étudiants tout au long de leur apprentissage.
                 </p>
+
+                <a href="maintenance.html?section=cours" class="text-link">
+                    Commencer à apprendre <span>↗</span>
+                </a>
+
+            </div>
+
+            <!-- Illustration décorative représentant un réseau -->
+            <div class="about-visual">
+
+                <div class="network-circle circle-one"></div>
+                <div class="network-circle circle-two"></div>
+                <div class="network-circle circle-three"></div>
+
+                <div class="network-center">
+                    <span>NETWORK</span>
+                    <strong>SISR</strong>
+                </div>
+
+                <div class="network-label label-one">SYSTEMS</div>
+                <div class="network-label label-two">NETWORKS</div>
+                <div class="network-label label-three">SECURITY</div>
 
             </div>
 
         </section>
-
 
     </main>
 
 
+    <!-- ================================================= -->
+    <!--                    PIED DE PAGE                   -->
+    <!-- ================================================= -->
 
-    <!-- ================================================== -->
-    <!--                     PIED DE PAGE                   -->
-    <!-- ================================================== -->
+    <footer class="footer">
 
-    <footer>
+        <div class="footer-top">
 
-        <!-- Informations de bas de page -->
-        <p>
-            © 2026 - Révision BTS SIO SISR |
-            Site réalisé dans le cadre de la formation BTS SIO.
-        </p>
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <span>REVISION</span>SIO
+                </a>
+
+                <p>
+                    Apprendre aujourd'hui,<br>
+                    réussir demain.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h4>EXPLORER</h4>
+
+                <a href="index.html">Accueil</a>
+                <a href="maintenance.html?section=cours">Les cours</a>
+                <a href="maintenance.html?section=quiz">Les quiz</a>
+                <a href="maintenance.html?section=labs">Les Labs</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h4>LE PROJET</h4>
+
+                <a href="#espaces">Notre plateforme</a>
+                <a href="#espaces">Nos ressources</a>
+
+            </div>
+
+            <div class="footer-contact">
+
+                <h4>UNE QUESTION ?</h4>
+
+                <a href="mailto:contact@example.com">
+                    CONTACTER ↗
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 RÉVISION BTS SIO SISR — TOUS DROITS RÉSERVÉS</p>
+
+            <p>FAIT POUR APPRENDRE. <span>✳</span></p>
+
+        </div>
 
     </footer>
 
-
 </body>
-
 </html>
