@@ -66,75 +66,320 @@ body {
 
 /* ================= EN-TÊTE / HERO ================= */
 
+/* ================= POLICE D'ÉCRITURE ================= */
+
+/* Importation de la police Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+
+/* ================= EN-TÊTE PRINCIPAL ================= */
+
 .hero {
+
+    /* Positionnement des éléments de l'en-tête */
     position: relative;
 
-    min-height: 570px;
+    /* Hauteur de l'en-tête */
+    min-height: 830px;
 
+    /* Dégradé de bleu nuit vers bleu */
+    background: linear-gradient(
+        110deg,
+        #020d20 0%,
+        #082750 55%,
+        #104a9a 100%
+    );
+
+    /* Couleur du texte */
+    color: white;
+
+    /* Cache les éléments qui dépassent */
+    overflow: hidden;
+
+    /* Police d'écriture */
+    font-family: 'Poppins', sans-serif;
+
+    /* Coins légèrement arrondis */
+    border-radius: 12px;
+}
+
+
+/* ================= ARRIÈRE-PLAN GÉOMÉTRIQUE ================= */
+
+.geometric-background {
+
+    /* Place le SVG sur toute la surface de l'en-tête */
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    /* Le SVG reste derrière le contenu */
+    z-index: 0;
+
+    /* Le SVG ne bloque pas les clics */
+    pointer-events: none;
+}
+
+
+/* ================= BARRE DE NAVIGATION ================= */
+
+.navbar {
+
+    /* Organisation horizontale */
     display: flex;
+
+    /* Logo à gauche et liens à droite */
+    justify-content: space-between;
+
     align-items: center;
 
-    padding: 80px 8%;
+    /* Espacement intérieur */
+    padding: 35px 7%;
 
-    background-color: #101b35;
-    color: white;
-
-    overflow: hidden;
-}
-
-/* Contenu de l'en-tête placé au premier plan */
-.hero-content {
+    /* Position au premier plan */
     position: relative;
     z-index: 2;
-    max-width: 650px;
+
+    background: transparent;
 }
 
-/* Petit texte au-dessus du titre */
-.subtitle,
-.section-subtitle {
-    color: #4388ff;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-}
 
-/* Grand titre de l'accueil */
-.hero h1 {
-    font-size: 55px;
-    line-height: 1.2;
-    margin-bottom: 25px;
-}
+/* Logo */
 
-/* Description sous le titre */
-.hero-description {
-    font-size: 17px;
-    line-height: 1.7;
-    color: #cbd4e6;
-    margin-bottom: 35px;
-}
+.logo {
 
-/* Bouton d'accès aux cours */
-.btn-primary {
-    display: inline-block;
+    font-size: 25px;
+    font-weight: 700;
 
-    padding: 16px 25px;
+    letter-spacing: 1px;
 
-    background-color: #4388ff;
     color: white;
+}
+
+.logo span {
+    color: #4388ff;
+}
+
+
+/* Liens de navigation */
+
+.nav-links {
+
+    display: flex;
+
+    gap: 45px;
+
+    list-style: none;
+}
+
+
+/* Apparence des liens */
+
+.nav-links a {
 
     text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
 
-    border-radius: 5px;
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
     transition: 0.3s;
 }
 
+
+/* Effet au survol */
+
+.nav-links a:hover,
+.nav-links a.active {
+
+    color: #42a5ff;
+}
+
+
+/* ================= CONTENU PRINCIPAL ================= */
+
+.hero-content {
+
+    /* Positionnement du contenu */
+    position: relative;
+
+    z-index: 2;
+
+    /* Décalage par rapport au bord gauche */
+    margin-left: 7%;
+
+    /* Espacement en haut */
+    margin-top: 110px;
+
+    /* Largeur maximale du texte */
+    max-width: 650px;
+
+}
+
+
+/* Petit texte supérieur */
+
+.subtitle {
+
+    color: #42a5ff;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+}
+
+
+/* Grand titre */
+
+.hero-content h1 {
+
+    font-size: 76px;
+
+    font-weight: 800;
+
+    line-height: 1.1;
+
+    margin-bottom: 15px;
+
+    color: white;
+}
+
+
+/* Sous-titre */
+
+.hero-content h2 {
+
+    font-size: 25px;
+
+    font-weight: 400;
+
+    margin-bottom: 25px;
+
+    color: #dceaff;
+}
+
+
+/* Description */
+
+.hero-description {
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    color: #c5d5eb;
+
+    max-width: 560px;
+
+    margin-bottom: 35px;
+}
+
+
+/* ================= BOUTON ================= */
+
+.btn-primary {
+
+    display: inline-block;
+
+    padding: 15px 28px;
+
+    border: 2px solid white;
+
+    border-radius: 35px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+
 /* Effet au survol du bouton */
+
 .btn-primary:hover {
-    background-color: #2568db;
+
+    background-color: white;
+
+    color: #0a3470;
+
     transform: translateY(-3px);
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+/* Adaptation aux tablettes */
+
+@media screen and (max-width: 900px) {
+
+    .hero {
+        min-height: 750px;
+    }
+
+    .hero-content h1 {
+        font-size: 60px;
+    }
+
+    .nav-links {
+        gap: 25px;
+    }
+
+}
+
+
+/* Adaptation aux téléphones */
+
+@media screen and (max-width: 600px) {
+
+    .hero {
+        min-height: 750px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 25px;
+        padding: 25px 5%;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero-content {
+        margin: 80px 7% 0;
+    }
+
+    .hero-content h1 {
+        font-size: 46px;
+    }
+
+    .hero-content h2 {
+        font-size: 20px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
 }
 
 
