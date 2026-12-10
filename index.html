@@ -3,185 +3,204 @@
 <html lang="fr">
 
 <head>
-    <!-- Informations générales de la page -->
+    <!-- Configuration générale de la page -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Titre affiché dans l'onglet du navigateur -->
     <title>Révision BTS SIO - SISR</title>
 
-    <!-- Liaison avec le fichier CSS -->
+    <!-- Connexion avec le fichier CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Importation de la police Poppins depuis Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
 
-    <!-- ================= NAVIGATION ================= -->
+    <!-- ================================================== -->
+    <!--                  EN-TÊTE PRINCIPAL                  -->
+    <!-- ================================================== -->
 
-    <nav class="navbar">
+    <header class="hero">
 
-        <!-- Nom du site -->
-        <div class="logo">
-            <span>REVISION</span> SIO
-        </div>
+        <!-- Arrière-plan géométrique créé en SVG -->
+        <svg class="geometric-background"
+             viewBox="0 0 1600 850"
+             preserveAspectRatio="xMidYMid slice"
+             xmlns="http://www.w3.org/2000/svg">
 
-        <!-- Liens de navigation -->
-        <ul class="nav-links">
-            <li><a href="index.html" class="active">ACCUEIL</a></li>
-            <li><a href="cours.html">COURS</a></li>
-            <li><a href="quizz.html">QUIZZ</a></li>
-        </ul>
+            <!-- Définition d'un dégradé bleu -->
+            <defs>
+                <linearGradient id="blueGradient">
+                    <stop offset="0%" stop-color="#0066ff"/>
+                    <stop offset="100%" stop-color="#00bfff"/>
+                </linearGradient>
+            </defs>
 
-    </nav>
+            <!-- Triangles décoratifs -->
+            <g opacity="0.35">
 
+                <polygon points="1000,150 1200,80 1300,300"
+                         fill="url(#blueGradient)"/>
 
-    <!-- ================= EN-TÊTE ================= -->
+                <polygon points="1250,350 1450,180 1500,450"
+                         fill="#087cff"/>
 
-    
-<!-- ================= EN-TÊTE PRINCIPAL ================= -->
+                <polygon points="800,500 1000,300 1150,550"
+                         fill="#0066cc"/>
 
-<header class="hero">
+                <polygon points="100,300 250,150 400,400"
+                         fill="#087cff"/>
 
-    <!-- Arrière-plan géométrique en SVG -->
-    <svg class="geometric-background"
-         viewBox="0 0 1600 850"
-         preserveAspectRatio="xMidYMid slice"
-         xmlns="http://www.w3.org/2000/svg">
+                <polygon points="400,500 550,300 650,550"
+                         fill="#0055bb"/>
 
-        <defs>
-            <!-- Dégradé bleu pour certaines formes -->
-            <linearGradient id="blueGradient">
-                <stop offset="0%" stop-color="#0066ff"/>
-                <stop offset="100%" stop-color="#00bfff"/>
-            </linearGradient>
-        </defs>
+            </g>
 
-        <!-- Triangles décoratifs -->
-        <g opacity="0.35">
-            <polygon points="1000,150 1200,80 1300,300"
-                     fill="url(#blueGradient)"/>
+            <!-- Lignes reliant les différentes formes -->
+            <g fill="none" stroke="#168bff"
+               stroke-width="2" opacity="0.65">
 
-            <polygon points="1250,350 1450,180 1500,450"
-                     fill="#087cff"/>
+                <path d="M0 400 L250 150 L450 300 L600 100"/>
+                <path d="M250 150 L350 450 L550 300 L700 500"/>
+                <path d="M800 500 L1000 300 L1200 450 L1450 180"/>
+                <path d="M1000 300 L1100 650 L1350 500 L1600 600"/>
+                <path d="M800 700 L1000 500 L1250 750 L1600 650"/>
+                <path d="M1100 650 L1200 450 L1450 180"/>
+                <path d="M0 600 L250 450 L450 650 L700 500"/>
+                <path d="M450 300 L800 500 L1000 300"/>
+                <path d="M1200 450 L1350 500 L1600 350"/>
 
-            <polygon points="800,500 1000,300 1150,550"
-                     fill="#0066cc"/>
+            </g>
 
-            <polygon points="100,300 250,150 400,400"
-                     fill="#087cff"/>
+            <!-- Points lumineux aux intersections -->
+            <g fill="#00bfff">
 
-            <polygon points="400,500 550,300 650,550"
-                     fill="#0055bb"/>
-        </g>
+                <circle cx="250" cy="150" r="4"/>
+                <circle cx="450" cy="300" r="4"/>
+                <circle cx="1000" cy="300" r="4"/>
+                <circle cx="1200" cy="450" r="4"/>
+                <circle cx="1350" cy="500" r="4"/>
+                <circle cx="1100" cy="650" r="4"/>
 
-        <!-- Réseau de lignes géométriques -->
-        <g fill="none" stroke="#168bff" stroke-width="2"
-           opacity="0.65">
+            </g>
 
-            <path d="M0 400 L250 150 L450 300 L600 100"/>
-            <path d="M250 150 L350 450 L550 300 L700 500"/>
-            <path d="M800 500 L1000 300 L1200 450 L1450 180"/>
-            <path d="M1000 300 L1100 650 L1350 500 L1600 600"/>
-            <path d="M800 700 L1000 500 L1250 750 L1600 650"/>
-            <path d="M1100 650 L1200 450 L1450 180"/>
-            <path d="M0 600 L250 450 L450 650 L700 500"/>
-            <path d="M450 300 L800 500 L1000 300"/>
-            <path d="M1200 450 L1350 500 L1600 350"/>
-
-        </g>
-
-        <!-- Points lumineux aux intersections -->
-        <g fill="#00bfff">
-            <circle cx="250" cy="150" r="4"/>
-            <circle cx="450" cy="300" r="4"/>
-            <circle cx="1000" cy="300" r="4"/>
-            <circle cx="1200" cy="450" r="4"/>
-            <circle cx="1350" cy="500" r="4"/>
-            <circle cx="1100" cy="650" r="4"/>
-        </g>
-
-    </svg>
+        </svg>
 
 
-    <!-- ================= BARRE DE NAVIGATION ================= -->
+        <!-- ================= NAVIGATION ================= -->
 
-    <nav class="navbar">
+        <nav class="navbar">
 
-        <!-- Logo du site -->
-        <div class="logo">
-            <span>REVISION</span> SIO
-        </div>
+            <!-- Logo du site -->
+            <div class="logo">
+                <span>REVISION</span> SIO
+            </div>
 
-        <!-- Liens de navigation -->
-        <ul class="nav-links">
-            <li><a href="index.html" class="active">ACCUEIL</a></li>
-            <li><a href="cours.html">COURS</a></li>
-            <li><a href="quizz.html">QUIZZ</a></li>
-        </ul>
+            <!-- Liens vers les différentes pages -->
+            <ul class="nav-links">
 
-    </nav>
+                <li>
+                    <a href="index.html" class="active">ACCUEIL</a>
+                </li>
+
+                <li>
+                    <a href="cours.html">COURS</a>
+                </li>
+
+                <li>
+                    <a href="quizz.html">QUIZZ</a>
+                </li>
+
+            </ul>
+
+        </nav>
 
 
-    <!-- ================= CONTENU DE L'EN-TÊTE ================= -->
+        <!-- ================= CONTENU DE L'EN-TÊTE ================= -->
 
         <div class="hero-content">
-    
+
             <!-- Petit texte au-dessus du titre -->
-            <p class="subtitle">ESPACE DE RÉVISION • BTS SIO SISR</p>
-    
-            <!-- Titre principal -->
+            <p class="subtitle">
+                ESPACE DE RÉVISION • BTS SIO SISR
+            </p>
+
+            <!-- Grand titre principal -->
             <h1>
                 Apprends.<br>
                 Comprends.<br>
                 Réussis.
             </h1>
-    
+
             <!-- Sous-titre -->
-            <h2>Ton espace de révision BTS SIO SISR</h2>
-    
-            <!-- Description -->
+            <h2>
+                Ton espace de révision BTS SIO SISR
+            </h2>
+
+            <!-- Présentation rapide du site -->
             <p class="hero-description">
                 Retrouve tous les cours, les notions essentielles
                 et des quiz interactifs pour préparer efficacement
                 tes examens et développer tes compétences en systèmes
                 et réseaux.
             </p>
-    
-            <!-- Bouton d'accès aux cours -->
+
+            <!-- Bouton permettant d'accéder aux cours -->
             <a href="cours.html" class="btn-primary">
                 DÉCOUVRIR LES COURS
             </a>
-    
+
         </div>
-    
+
     </header>
 
 
-    <!-- ================= PRÉSENTATION DU SITE ================= -->
+    <!-- ================================================== -->
+    <!--                    CONTENU DU SITE                 -->
+    <!-- ================================================== -->
 
     <main>
 
+        <!-- ================= PRÉSENTATION ================= -->
+
         <section class="presentation">
 
-            <!-- Titre de la section -->
+            <!-- Titre et introduction de la section -->
             <div class="section-title">
-                <p class="section-subtitle">BIENVENUE SUR TON ESPACE</p>
-                <h2>Pourquoi ce site ?</h2>
+
+                <p class="section-subtitle">
+                    BIENVENUE SUR TON ESPACE
+                </p>
+
+                <h2>
+                    Pourquoi ce site ?
+                </h2>
+
                 <p>
                     Un espace conçu pour t'accompagner tout au long
                     de ta formation en BTS SIO.
                 </p>
+
             </div>
 
 
-            <!-- Conteneur regroupant les cartes -->
+            <!-- Conteneur regroupant les trois cartes -->
             <div class="cards-container">
 
-                <!-- Première carte : objectif du site -->
+                <!-- CARTE 1 : OBJECTIF DU SITE -->
                 <article class="card">
+
                     <div class="card-icon">🎯</div>
 
-                    <h3>Un objectif : réussir</h3>
+                    <h3>
+                        Un objectif : réussir
+                    </h3>
 
                     <p>
                         Ce site a été créé pour faciliter les révisions
@@ -189,14 +208,18 @@
                         Il permet de retrouver les notions importantes
                         et de progresser à son rythme.
                     </p>
+
                 </article>
 
 
-                <!-- Deuxième carte : les cours -->
+                <!-- CARTE 2 : LES COURS -->
                 <article class="card">
+
                     <div class="card-icon">📚</div>
 
-                    <h3>Des cours accessibles</h3>
+                    <h3>
+                        Des cours accessibles
+                    </h3>
 
                     <p>
                         Retrouve des fiches de révision sur les
@@ -204,20 +227,25 @@
                         réseaux, systèmes, virtualisation,
                         cybersécurité et administration.
                     </p>
+
                 </article>
 
 
-                <!-- Troisième carte : les quiz -->
+                <!-- CARTE 3 : LES QUIZ -->
                 <article class="card">
+
                     <div class="card-icon">💡</div>
 
-                    <h3>Des quiz pour progresser</h3>
+                    <h3>
+                        Des quiz pour progresser
+                    </h3>
 
                     <p>
                         Teste tes connaissances grâce à des quiz
                         interactifs. Identifie tes points faibles
                         et entraîne-toi avant les examens.
                     </p>
+
                 </article>
 
             </div>
@@ -225,16 +253,18 @@
         </section>
 
 
-        <!-- ================= SECTION OPTION SISR ================= -->
+        <!-- ================= PRÉSENTATION SISR ================= -->
 
         <section class="sisr-section">
 
             <div class="sisr-content">
 
-                <p class="section-subtitle">SPÉCIALITÉ SISR</p>
+                <p class="section-subtitle">
+                    SPÉCIALITÉ SISR
+                </p>
 
                 <h2>
-                    L'infrastructure informatique<br>
+                    L'infrastructure informatique
                     au cœur de ton apprentissage.
                 </h2>
 
@@ -252,7 +282,9 @@
     </main>
 
 
-    <!-- ================= PIED DE PAGE ================= -->
+    <!-- ================================================== -->
+    <!--                    PIED DE PAGE                    -->
+    <!-- ================================================== -->
 
     <footer>
 
