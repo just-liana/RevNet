@@ -21,6 +21,7 @@
 
     <!-- Feuille de style -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cours.css">
 </head>
 
 <body>
@@ -106,6 +107,277 @@
 
 
 
+
+
+
+<main class="catalog-page">
+
+    <!-- INTRODUCTION -->
+    <section class="catalog-hero">
+
+        <div class="catalog-intro">
+            <p class="catalog-eyebrow">ESPACE APPRENTISSAGE</p>
+
+            <h1>
+                Explore tes <span>cours.</span>
+            </h1>
+
+            <p class="catalog-description">
+                Retrouve toutes les ressources nécessaires pour progresser
+                en BTS SIO SISR. Révise à ton rythme et développe tes
+                compétences en informatique.
+            </p>
+        </div>
+
+        <div class="catalog-decoration">
+            <div class="catalog-circle circle-large"></div>
+            <div class="catalog-circle circle-medium"></div>
+            <div class="catalog-circle circle-small"></div>
+            <span class="catalog-decoration-text">SISR</span>
+        </div>
+
+    </section>
+
+
+    <!-- BIBLIOTHÈQUE DE COURS -->
+    <section class="catalog-content">
+
+        <!-- TITRE ET RECHERCHE -->
+        <div class="catalog-heading">
+
+            <div>
+                <p class="catalog-eyebrow">TA BIBLIOTHÈQUE</p>
+                <h2>Tous les <span>cours</span></h2>
+                <p class="catalog-subtitle">
+                    Choisis une matière pour commencer tes révisions.
+                </p>
+            </div>
+
+            <div class="catalog-search">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="courseSearch"
+                    placeholder="Rechercher un cours..."
+                    aria-label="Rechercher un cours"
+                >
+            </div>
+
+        </div>
+
+
+        <!-- FILTRES -->
+        <div class="catalog-filters">
+
+            <button class="filter-btn active" data-filter="all">
+                Tous les cours
+            </button>
+
+            <button class="filter-btn" data-filter="systemes">
+                Systèmes
+            </button>
+
+            <button class="filter-btn" data-filter="reseaux">
+                Réseaux
+            </button>
+
+            <button class="filter-btn" data-filter="securite">
+                Sécurité
+            </button>
+
+            <button class="filter-btn" data-filter="virtualisation">
+                Virtualisation
+            </button>
+
+            <button class="filter-btn" data-filter="supervision">
+                Supervision
+            </button>
+
+        </div>
+
+
+        <!-- NOMBRE DE RÉSULTATS -->
+        <div class="catalog-results">
+            <p><span id="courseCount">6</span> cours disponibles</p>
+            <span class="catalog-results-line"></span>
+        </div>
+
+
+        <!-- GRILLE DES COURS -->
+        <div class="catalog-grid" id="courseGrid">
+
+            <!-- COURS 1 -->
+            <article class="catalog-card" data-category="systemes">
+
+                <div class="catalog-card-top">
+                    <div class="catalog-icon">⌘</div>
+                    <span class="catalog-number">01</span>
+                </div>
+
+                <span class="catalog-tag">SYSTÈMES</span>
+
+                <h3>Administration Linux</h3>
+
+                <p>
+                    Découvre les commandes essentielles, la gestion des
+                    utilisateurs, des permissions et des services Linux.
+                </p>
+
+                <div class="catalog-card-footer">
+                    <span>Débutant</span>
+                    <a href="#" class="catalog-link">
+                        Consulter <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- COURS 2 -->
+            <article class="catalog-card" data-category="reseaux">
+
+                <div class="catalog-card-top">
+                    <div class="catalog-icon">⌁</div>
+                    <span class="catalog-number">02</span>
+                </div>
+
+                <span class="catalog-tag">RÉSEAUX</span>
+
+                <h3>Adressage IPv4</h3>
+
+                <p>
+                    Comprends les adresses IP, les masques de sous-réseau,
+                    le découpage réseau et les calculs CIDR.
+                </p>
+
+                <div class="catalog-card-footer">
+                    <span>Débutant</span>
+                    <a href="#" class="catalog-link">
+                        Consulter <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- COURS 3 -->
+            <article class="catalog-card" data-category="securite">
+
+                <div class="catalog-card-top">
+                    <div class="catalog-icon">◇</div>
+                    <span class="catalog-number">03</span>
+                </div>
+
+                <span class="catalog-tag">SÉCURITÉ</span>
+
+                <h3>Cybersécurité</h3>
+
+                <p>
+                    Étudie les principales menaces informatiques,
+                    les vulnérabilités et les mécanismes de protection.
+                </p>
+
+                <div class="catalog-card-footer">
+                    <span>Intermédiaire</span>
+                    <a href="#" class="catalog-link">
+                        Consulter <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- COURS 4 -->
+            <article class="catalog-card" data-category="systemes">
+
+                <div class="catalog-card-top">
+                    <div class="catalog-icon">▣</div>
+                    <span class="catalog-number">04</span>
+                </div>
+
+                <span class="catalog-tag">SYSTÈMES</span>
+
+                <h3>Active Directory</h3>
+
+                <p>
+                    Apprends à gérer un domaine Windows, les utilisateurs,
+                    les groupes et les stratégies de groupe.
+                </p>
+
+                <div class="catalog-card-footer">
+                    <span>Intermédiaire</span>
+                    <a href="#" class="catalog-link">
+                        Consulter <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- COURS 5 -->
+            <article class="catalog-card" data-category="virtualisation">
+
+                <div class="catalog-card-top">
+                    <div class="catalog-icon">▱</div>
+                    <span class="catalog-number">05</span>
+                </div>
+
+                <span class="catalog-tag">VIRTUALISATION</span>
+
+                <h3>Virtualisation</h3>
+
+                <p>
+                    Découvre les machines virtuelles, les hyperviseurs
+                    et les environnements virtualisés.
+                </p>
+
+                <div class="catalog-card-footer">
+                    <span>Intermédiaire</span>
+                    <a href="#" class="catalog-link">
+                        Consulter <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- COURS 6 -->
+            <article class="catalog-card" data-category="supervision">
+
+                <div class="catalog-card-top">
+                    <div class="catalog-icon">⌁</div>
+                    <span class="catalog-number">06</span>
+                </div>
+
+                <span class="catalog-tag">SUPERVISION</span>
+
+                <h3>Supervision réseau</h3>
+
+                <p>
+                    Apprends à surveiller les équipements, analyser
+                    les performances et détecter les incidents.
+                </p>
+
+                <div class="catalog-card-footer">
+                    <span>Avancé</span>
+                    <a href="#" class="catalog-link">
+                        Consulter <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- MESSAGE SI AUCUN RÉSULTAT -->
+        <p class="catalog-empty" id="noCourse" hidden>
+            Aucun cours ne correspond à ta recherche.
+        </p>
+
+    </section>
+
+</main>
 
 
 
