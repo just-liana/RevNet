@@ -1,498 +1,615 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
-    <!-- Configuration de la page -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore les cours et ressources de révision du BTS SIO SISR sur Net Revision.">
+    <title>Les cours | Net Revision - BTS SIO SISR</title>
 
-    <meta name="description"
-        content="Retrouve les cours et fiches de révision du BTS SIO option SISR : systèmes, réseaux et cybersécurité.">
-
-    <title>Cours - NetRevision | BTS SIO SISR</title>
-
-    <!-- Police d'écriture -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <!-- Feuille de style commune au site -->
+    <!-- CSS général du site et CSS propre à la page Cours -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cours.css">
 
+    <!-- Icônes Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
-<body>
+<body class="courses-page">
 
-    <!-- ================================================== -->
-    <!--                    EN-TÊTE                         -->
-    <!-- ================================================== -->
+    <!-- HEADER -->
+    <header class="site-header">
+        <a href="index.html" class="site-logo">
+            <span class="logo-symbol">N</span>
+            <span>NET <strong>REVISION</strong></span>
+        </a>
 
-    <header class="hero">
-
-        <!-- Barre de navigation -->
-        <nav class="navbar">
-
-            <!-- Logo NetRevision -->
-            <a href="index.html" class="logo">
-                <span>NET</span>REVISION
-            </a>
-
-            <!-- Navigation principale -->
-            <ul class="nav-links">
-
-                <li>
-                    <a href="index.html">ACCUEIL</a>
-                </li>
-
-                <li>
-                    <a href="cours.html" class="active">COURS</a>
-                </li>
-
-                <li>
-                    <a href="quiz.html">QUIZ</a>
-                </li>
-
-            </ul>
-
+        <nav class="main-nav">
+            <a href="index.html">ACCUEIL</a>
+            <a href="cours.html" class="active">COURS</a>
+            <a href="quiz.html">QUIZ</a>
         </nav>
 
-        <!-- Présentation de la page -->
-        <div class="hero-content">
-
-            <p class="subtitle">
-                ESPACE DE FORMATION • BTS SIO SISR
-            </p>
-
-            <h1>
-                Maîtrise ton infrastructure.
-                <span>Développe tes compétences.</span>
-            </h1>
-
-            <h2>
-                Apprends les fondamentaux des systèmes,
-                des réseaux et de la cybersécurité.
-            </h2>
-
-            <p class="hero-description">
-                Retrouve ici les cours et les notions essentielles
-                pour progresser tout au long de ta formation
-                en BTS SIO option SISR.
-            </p>
-
-            <!-- Bouton permettant d'accéder aux catégories -->
-            <a href="#categories" class="btn-primary">
-                EXPLORER LES COURS ↗
-            </a>
-
-        </div>
-
+        <a href="quiz.html" class="nav-cta">
+            S'entraîner <i data-lucide="arrow-up-right"></i>
+        </a>
     </header>
 
 
-    <!-- ================================================== -->
-    <!--                 CONTENU PRINCIPAL                  -->
-    <!-- ================================================== -->
+    <main class="courses-container">
 
-    <main class="courses-main">
-
-        <!-- Introduction des cours -->
-        <section class="courses-introduction" id="categories">
-
-            <div class="section-title">
-
-                <p class="section-subtitle">
-                    TON ESPACE D'APPRENTISSAGE
-                </p>
-
-                <h2>
-                    Choisis ton prochain défi.
-                </h2>
-
-                <p>
-                    Explore les différents domaines de l'option SISR
-                    et construis progressivement tes connaissances.
-                </p>
-
+        <!-- INTRODUCTION -->
+        <section class="courses-hero">
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                TON ESPACE D'APPRENTISSAGE
             </div>
 
-
-            <!-- ================================================== -->
-            <!--                 CARTES DES COURS                   -->
-            <!-- ================================================== -->
-
-            <div class="courses-grid">
-
-                <!-- CARTE 1 : SYSTÈMES -->
-                <article class="course-card">
-
-                    <div class="course-icon">🖥️</div>
-
-                    <div class="course-number">01 / SYSTÈMES</div>
-
-                    <h3>
-                        Administration systèmes
-                    </h3>
-
-                    <p>
-                        Découvre le fonctionnement des systèmes
-                        d'exploitation et apprends à administrer
-                        des environnements informatiques.
-                    </p>
-
-                    <!-- Liste des notions -->
-                    <ul>
-                        <li>Windows Server</li>
-                        <li>Linux</li>
-                        <li>Gestion des utilisateurs</li>
-                        <li>Active Directory</li>
-                    </ul>
-
-                    <a href="#systemes" class="course-link">
-                        Découvrir les notions ↗
-                    </a>
-
-                </article>
-
-
-                <!-- CARTE 2 : RÉSEAUX -->
-                <article class="course-card">
-
-                    <div class="course-icon">🌐</div>
-
-                    <div class="course-number">02 / RÉSEAUX</div>
-
-                    <h3>
-                        Infrastructure réseaux
-                    </h3>
-
-                    <p>
-                        Comprends comment les équipements
-                        communiquent et apprends à configurer
-                        une infrastructure réseau.
-                    </p>
-
-                    <ul>
-                        <li>Modèle OSI et TCP/IP</li>
-                        <li>Adressage IPv4 et IPv6</li>
-                        <li>VLAN et routage</li>
-                        <li>Commutation</li>
-                    </ul>
-
-                    <a href="#reseaux" class="course-link">
-                        Découvrir les notions ↗
-                    </a>
-
-                </article>
-
-
-                <!-- CARTE 3 : CYBERSÉCURITÉ -->
-                <article class="course-card">
-
-                    <div class="course-icon">🔐</div>
-
-                    <div class="course-number">03 / SÉCURITÉ</div>
-
-                    <h3>
-                        Cybersécurité
-                    </h3>
-
-                    <p>
-                        Apprends à protéger les infrastructures
-                        informatiques et à identifier les risques
-                        liés à la sécurité.
-                    </p>
-
-                    <ul>
-                        <li>Pare-feu</li>
-                        <li>Authentification</li>
-                        <li>Menaces informatiques</li>
-                        <li>Sauvegardes</li>
-                    </ul>
-
-                    <a href="#securite" class="course-link">
-                        Découvrir les notions ↗
-                    </a>
-
-                </article>
-
-
-                <!-- CARTE 4 : VIRTUALISATION -->
-                <article class="course-card">
-
-                    <div class="course-icon">☁️</div>
-
-                    <div class="course-number">04 / VIRTUALISATION</div>
-
-                    <h3>
-                        Virtualisation
-                    </h3>
-
-                    <p>
-                        Découvre comment créer et gérer
-                        des environnements virtuels pour
-                        optimiser les infrastructures.
-                    </p>
-
-                    <ul>
-                        <li>Machines virtuelles</li>
-                        <li>Hyperviseurs</li>
-                        <li>VMware et Proxmox</li>
-                        <li>Conteneurisation</li>
-                    </ul>
-
-                    <a href="#virtualisation" class="course-link">
-                        Découvrir les notions ↗
-                    </a>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================================================== -->
-        <!--             PROGRAMME DES COURS                    -->
-        <!-- ================================================== -->
-
-        <section class="course-program">
-
-            <div class="section-title">
-
-                <p class="section-subtitle">
-                    APPROFONDIS TES CONNAISSANCES
-                </p>
-
-                <h2>
-                    Au programme.
-                </h2>
-
-                <p>
-                    Retrouve les principaux thèmes abordés
-                    dans chaque domaine de formation.
-                </p>
-
-            </div>
-
-
-            <!-- Domaine 1 : Systèmes -->
-            <article class="program-item" id="systemes">
-
-                <div class="program-heading">
-                    <span>01</span>
-                    <h3>Administration systèmes</h3>
-                </div>
-
-                <div class="program-content">
-
-                    <details>
-                        <summary>Windows Server</summary>
-                        <p>
-                            Découverte de Windows Server,
-                            installation et administration
-                            des services du système.
-                        </p>
-                    </details>
-
-                    <details>
-                        <summary>Linux</summary>
-                        <p>
-                            Découverte de l'environnement Linux,
-                            commandes essentielles et administration
-                            du système.
-                        </p>
-                    </details>
-
-                    <details>
-                        <summary>Active Directory</summary>
-                        <p>
-                            Gestion des utilisateurs, des groupes,
-                            des unités d'organisation et des stratégies
-                            de groupe.
-                        </p>
-                    </details>
-
-                </div>
-
-            </article>
-
-
-            <!-- Domaine 2 : Réseaux -->
-            <article class="program-item" id="reseaux">
-
-                <div class="program-heading">
-                    <span>02</span>
-                    <h3>Infrastructure réseaux</h3>
-                </div>
-
-                <div class="program-content">
-
-                    <details>
-                        <summary>Adressage IP</summary>
-                        <p>
-                            Comprendre les adresses IPv4 et IPv6,
-                            les masques de sous-réseau et le découpage
-                            en sous-réseaux.
-                        </p>
-                    </details>
-
-                    <details>
-                        <summary>VLAN et commutation</summary>
-                        <p>
-                            Comprendre les réseaux locaux virtuels
-                            et la configuration des commutateurs.
-                        </p>
-                    </details>
-
-                    <details>
-                        <summary>Routage</summary>
-                        <p>
-                            Comprendre la communication entre
-                            différents réseaux et le fonctionnement
-                            du routage.
-                        </p>
-                    </details>
-
-                </div>
-
-            </article>
-
-
-            <!-- Domaine 3 : Cybersécurité -->
-            <article class="program-item" id="securite">
-
-                <div class="program-heading">
-                    <span>03</span>
-                    <h3>Cybersécurité</h3>
-                </div>
-
-                <div class="program-content">
-
-                    <details>
-                        <summary>Protection des réseaux</summary>
-                        <p>
-                            Découvrir les principes de filtrage
-                            réseau et le rôle des pare-feu.
-                        </p>
-                    </details>
-
-                    <details>
-                        <summary>Authentification et droits</summary>
-                        <p>
-                            Comprendre la gestion des identités,
-                            des permissions et des accès.
-                        </p>
-                    </details>
-
-                    <details>
-                        <summary>Menaces informatiques</summary>
-                        <p>
-                            Identifier les principales menaces
-                            et comprendre les méthodes de protection.
-                        </p>
-                    </details>
-
-                </div>
-
-            </article>
-
-
-            <!-- Domaine 4 : Virtualisation -->
-            <article class="program-item" id="virtualisation">
-
-                <div class="program-heading">
-                    <span>04</span>
-                    <h3>Virtualisation</h3>
-                </div>
-
-                <div class="program-content">
-
-                    <details>
-                        <summary>Machines virtuelles</summary>
-                        <p>
-                            Comprendre le fonctionnement
-                            et la création des machines virtuelles.
-                        </p>
-                    </details>
-
-                    <details>
-                        <summary>Hyperviseurs</summary>
-                        <p>
-                            Découvrir les hyperviseurs et leur
-                            utilisation dans les infrastructures.
-                        </p>
-                    </details>
-
-                    <details>
-                        <summary>Conteneurs</summary>
-                        <p>
-                            Découvrir les principes de la
-                            conteneurisation et ses usages.
-                        </p>
-                    </details>
-
-                </div>
-
-            </article>
-
-        </section>
-
-
-        <!-- ================================================== -->
-        <!--                 APPEL À L'ACTION                   -->
-        <!-- ================================================== -->
-
-        <section class="courses-cta">
-
-            <p class="section-subtitle">
-                PRÊT À PROGRESSER ?
-            </p>
-
-            <h2>
-                Teste tes connaissances.
-            </h2>
+            <h1>
+                EXPLORE LES <span>RESSOURCES.</span><br>
+                MAÎTRISE LE SISR.
+            </h1>
 
             <p>
-                Une fois tes cours révisés, vérifie tes acquis
-                grâce aux quiz.
+                Tous les cours et fiches de révision pour comprendre,
+                apprendre et maîtriser les systèmes et réseaux.
+                Avance à ton rythme et prépare ton BTS SIO.
             </p>
 
-            <a href="quiz.html" class="btn-primary">
-                ACCÉDER AUX QUIZ ↗
-            </a>
+            <div class="hero-infos">
+                <span><i data-lucide="book-open"></i> Cours et fiches</span>
+                <span><i data-lucide="network"></i> Spécialité SISR</span>
+                <span><i data-lucide="graduation-cap"></i> BTS SIO</span>
+            </div>
+        </section>
 
+
+        <!-- BARRE DE RECHERCHE ET FILTRES -->
+        <section class="library-toolbar">
+
+            <div class="search-box">
+                <i data-lucide="search"></i>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Rechercher un cours, un chapitre, une notion..."
+                    aria-label="Rechercher un cours"
+                >
+                <kbd>⌕</kbd>
+            </div>
+
+            <div class="toolbar-select">
+                <i data-lucide="layers"></i>
+                <select id="categoryFilter" aria-label="Filtrer par catégorie">
+                    <option value="all">Catégories</option>
+                    <option value="systemes">Systèmes</option>
+                    <option value="reseaux">Réseaux</option>
+                    <option value="securite">Cybersécurité</option>
+                    <option value="virtualisation">Virtualisation</option>
+                    <option value="supervision">Supervision</option>
+                </select>
+            </div>
+
+            <div class="toolbar-select level-select">
+                <i data-lucide="signal"></i>
+                <select id="levelFilter" aria-label="Filtrer par niveau">
+                    <option value="all">Tous niveaux</option>
+                    <option value="debutant">Débutant</option>
+                    <option value="intermediaire">Intermédiaire</option>
+                    <option value="avance">Avancé</option>
+                </select>
+            </div>
+
+            <label class="free-filter">
+                <input type="checkbox" id="freeFilter">
+                <span class="custom-check"></span>
+                Gratuit
+            </label>
+
+            <button class="my-courses-button" id="myCoursesButton">
+                MES COURS <i data-lucide="arrow-right"></i>
+            </button>
+        </section>
+
+
+        <!-- CATÉGORIES -->
+        <section class="categories-section">
+            <div class="section-title-row">
+                <div>
+                    <span class="section-kicker">ORGANISE TES RÉVISIONS</span>
+                    <h2>Explore par <span>catégorie.</span></h2>
+                </div>
+                <span class="section-counter">06 DOMAINES</span>
+            </div>
+
+            <div class="category-grid">
+
+                <button class="category-tile active" data-category="all">
+                    <span class="tile-icon"><i data-lucide="layout-grid"></i></span>
+                    <span class="tile-name">Tout</span>
+                    <span class="tile-count">Tous les cours</span>
+                </button>
+
+                <button class="category-tile" data-category="systemes">
+                    <span class="tile-icon"><i data-lucide="server"></i></span>
+                    <span class="tile-name">Systèmes</span>
+                    <span class="tile-count">Windows & Linux</span>
+                </button>
+
+                <button class="category-tile" data-category="reseaux">
+                    <span class="tile-icon"><i data-lucide="network"></i></span>
+                    <span class="tile-name">Réseaux</span>
+                    <span class="tile-count">IP & infrastructures</span>
+                </button>
+
+                <button class="category-tile" data-category="securite">
+                    <span class="tile-icon"><i data-lucide="shield-check"></i></span>
+                    <span class="tile-name">Sécurité</span>
+                    <span class="tile-count">Protection & audit</span>
+                </button>
+
+                <button class="category-tile" data-category="virtualisation">
+                    <span class="tile-icon"><i data-lucide="boxes"></i></span>
+                    <span class="tile-name">Virtualisation</span>
+                    <span class="tile-count">VM & hyperviseurs</span>
+                </button>
+
+                <button class="category-tile" data-category="supervision">
+                    <span class="tile-icon"><i data-lucide="activity"></i></span>
+                    <span class="tile-name">Supervision</span>
+                    <span class="tile-count">Monitoring & outils</span>
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- BIBLIOTHÈQUE -->
+        <section class="materials-section" id="materials">
+
+            <div class="materials-heading">
+                <div>
+                    <span class="section-kicker">BIBLIOTHÈQUE DE RÉVISION</span>
+                    <h2 id="materialsTitle">Tous les cours <span>(6)</span></h2>
+                </div>
+
+                <div class="materials-actions">
+                    <span id="resultsCount">06 ressources</span>
+
+                    <div class="view-switch">
+                        <button class="view-btn active" id="gridView" aria-label="Vue en grille">
+                            <i data-lucide="grid-2x2"></i>
+                        </button>
+                        <button class="view-btn" id="listView" aria-label="Vue en liste">
+                            <i data-lucide="list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="course-grid" id="courseGrid">
+
+                <!-- COURS 1 -->
+                <article class="course-card"
+                    data-category="systemes"
+                    data-level="debutant"
+                    data-free="true"
+                    data-title="Introduction à Linux"
+                    data-description="linux terminal commandes système administration">
+
+                    <div class="course-visual visual-linux">
+                        <span class="course-lock"><i data-lucide="unlock-keyhole"></i></span>
+                        <div class="visual-icon"><i data-lucide="terminal"></i></div>
+                        <span class="visual-number">01</span>
+                        <span class="course-level">DÉBUTANT</span>
+                        <span class="course-chapters"><i data-lucide="book-open"></i> 6</span>
+                    </div>
+
+                    <div class="course-info">
+                        <div class="course-category">SYSTÈMES <span> / LINUX</span></div>
+                        <h3>Introduction à Linux</h3>
+                        <p>
+                            Découvre les bases de Linux, son fonctionnement,
+                            les commandes essentielles et l'administration système.
+                        </p>
+                        <div class="course-tags">
+                            <span>LINUX</span><span>TERMINAL</span>
+                        </div>
+                        <div class="course-card-footer">
+                            <span>6 chapitres</span>
+                            <a href="#" class="course-link">CONSULTER <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- COURS 2 -->
+                <article class="course-card"
+                    data-category="reseaux"
+                    data-level="debutant"
+                    data-free="true"
+                    data-title="Adressage IPv4"
+                    data-description="adresse ip masque sous réseau subnetting réseau">
+
+                    <div class="course-visual visual-ip">
+                        <span class="course-lock"><i data-lucide="unlock-keyhole"></i></span>
+                        <div class="visual-icon"><i data-lucide="network"></i></div>
+                        <span class="visual-number">02</span>
+                        <span class="course-level">DÉBUTANT</span>
+                        <span class="course-chapters"><i data-lucide="book-open"></i> 5</span>
+                    </div>
+
+                    <div class="course-info">
+                        <div class="course-category">RÉSEAUX <span> / ADRESSAGE</span></div>
+                        <h3>Adressage IPv4</h3>
+                        <p>
+                            Comprends les adresses IP, les masques de sous-réseau
+                            et apprends à réaliser des calculs de subnetting.
+                        </p>
+                        <div class="course-tags">
+                            <span>IPV4</span><span>SUBNETTING</span>
+                        </div>
+                        <div class="course-card-footer">
+                            <span>5 chapitres</span>
+                            <a href="#" class="course-link">CONSULTER <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- COURS 3 -->
+                <article class="course-card"
+                    data-category="securite"
+                    data-level="intermediaire"
+                    data-free="true"
+                    data-title="Cybersécurité et pare-feu"
+                    data-description="sécurité pare feu firewall acl protection réseau">
+
+                    <div class="course-visual visual-security">
+                        <span class="course-lock"><i data-lucide="unlock-keyhole"></i></span>
+                        <div class="visual-icon"><i data-lucide="shield-check"></i></div>
+                        <span class="visual-number">03</span>
+                        <span class="course-level intermediate">INTERMÉDIAIRE</span>
+                        <span class="course-chapters"><i data-lucide="book-open"></i> 7</span>
+                    </div>
+
+                    <div class="course-info">
+                        <div class="course-category">SÉCURITÉ <span> / PROTECTION</span></div>
+                        <h3>Cybersécurité et pare-feu</h3>
+                        <p>
+                            Étudie les principes de sécurité, le filtrage réseau,
+                            les règles ACL et la protection des infrastructures.
+                        </p>
+                        <div class="course-tags">
+                            <span>FIREWALL</span><span>ACL</span>
+                        </div>
+                        <div class="course-card-footer">
+                            <span>7 chapitres</span>
+                            <a href="#" class="course-link">CONSULTER <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- COURS 4 -->
+                <article class="course-card"
+                    data-category="systemes"
+                    data-level="intermediaire"
+                    data-free="true"
+                    data-title="Active Directory"
+                    data-description="windows server active directory domaine gpo utilisateurs">
+
+                    <div class="course-visual visual-directory">
+                        <span class="course-lock"><i data-lucide="unlock-keyhole"></i></span>
+                        <div class="visual-icon"><i data-lucide="users"></i></div>
+                        <span class="visual-number">04</span>
+                        <span class="course-level intermediate">INTERMÉDIAIRE</span>
+                        <span class="course-chapters"><i data-lucide="book-open"></i> 8</span>
+                    </div>
+
+                    <div class="course-info">
+                        <div class="course-category">SYSTÈMES <span> / WINDOWS SERVER</span></div>
+                        <h3>Active Directory</h3>
+                        <p>
+                            Maîtrise la gestion des domaines, des utilisateurs,
+                            des groupes et des stratégies de groupe GPO.
+                        </p>
+                        <div class="course-tags">
+                            <span>WINDOWS</span><span>GPO</span>
+                        </div>
+                        <div class="course-card-footer">
+                            <span>8 chapitres</span>
+                            <a href="#" class="course-link">CONSULTER <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- COURS 5 -->
+                <article class="course-card"
+                    data-category="virtualisation"
+                    data-level="intermediaire"
+                    data-free="true"
+                    data-title="Virtualisation"
+                    data-description="virtualisation machines virtuelles vmware proxmox hyperviseur">
+
+                    <div class="course-visual visual-virtual">
+                        <span class="course-lock"><i data-lucide="unlock-keyhole"></i></span>
+                        <div class="visual-icon"><i data-lucide="boxes"></i></div>
+                        <span class="visual-number">05</span>
+                        <span class="course-level intermediate">INTERMÉDIAIRE</span>
+                        <span class="course-chapters"><i data-lucide="book-open"></i> 4</span>
+                    </div>
+
+                    <div class="course-info">
+                        <div class="course-category">VIRTUALISATION <span> / INFRASTRUCTURE</span></div>
+                        <h3>Comprendre la virtualisation</h3>
+                        <p>
+                            Découvre les machines virtuelles, les hyperviseurs
+                            et les solutions de virtualisation professionnelles.
+                        </p>
+                        <div class="course-tags">
+                            <span>VMWARE</span><span>PROXMOX</span>
+                        </div>
+                        <div class="course-card-footer">
+                            <span>4 chapitres</span>
+                            <a href="#" class="course-link">CONSULTER <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- COURS 6 -->
+                <article class="course-card"
+                    data-category="supervision"
+                    data-level="avance"
+                    data-free="true"
+                    data-title="Supervision réseau"
+                    data-description="supervision monitoring zabbix nagios disponibilité infrastructure">
+
+                    <div class="course-visual visual-monitoring">
+                        <span class="course-lock"><i data-lucide="unlock-keyhole"></i></span>
+                        <div class="visual-icon"><i data-lucide="activity"></i></div>
+                        <span class="visual-number">06</span>
+                        <span class="course-level advanced">AVANCÉ</span>
+                        <span class="course-chapters"><i data-lucide="book-open"></i> 5</span>
+                    </div>
+
+                    <div class="course-info">
+                        <div class="course-category">SUPERVISION <span> / MONITORING</span></div>
+                        <h3>Supervision réseau</h3>
+                        <p>
+                            Apprends à surveiller les équipements, les services
+                            et la disponibilité d'une infrastructure informatique.
+                        </p>
+                        <div class="course-tags">
+                            <span>ZABBIX</span><span>MONITORING</span>
+                        </div>
+                        <div class="course-card-footer">
+                            <span>5 chapitres</span>
+                            <a href="#" class="course-link">CONSULTER <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="empty-state" id="emptyState" hidden>
+                <i data-lucide="search-x"></i>
+                <h3>Aucune ressource trouvée</h3>
+                <p>Essaie un autre mot-clé ou modifie les filtres.</p>
+                <button id="resetFilters">Réinitialiser les filtres</button>
+            </div>
+
+        </section>
+
+
+        <!-- BANDEAU QUIZ -->
+        <section class="courses-bottom-cta">
+            <div class="bottom-cta-icon"><i data-lucide="brain-circuit"></i></div>
+            <div class="bottom-cta-text">
+                <span>PRÊT À PASSER À L'ÉTAPE SUIVANTE ?</span>
+                <h2>Apprends. <strong>Teste.</strong> Progresse.</h2>
+                <p>Vérifie tes connaissances avec les quiz de révision BTS SIO SISR.</p>
+            </div>
+            <a href="quiz.html" class="bottom-cta-button">
+                FAIRE UN QUIZ <i data-lucide="arrow-up-right"></i>
+            </a>
         </section>
 
     </main>
 
 
-    <!-- ================================================== -->
-    <!--                    PIED DE PAGE                    -->
-    <!-- ================================================== -->
-
-    <footer>
-
-        <div class="footer-content">
-
-            <a href="index.html" class="logo">
-                <span>NET</span>REVISION
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-brand">
+            <a href="index.html" class="site-logo">
+                <span class="logo-symbol">N</span>
+                <span>NET <strong>REVISION</strong></span>
             </a>
-
-            <p>
-                Révise. Progresse. Réussis.
-            </p>
-
+            <p>Apprendre aujourd'hui, réussir demain.</p>
         </div>
 
-        <p>
-            © 2026 NETREVISION - TOUS DROITS RÉSERVÉS
-        </p>
+        <div class="footer-links">
+            <a href="index.html">Accueil</a>
+            <a href="cours.html">Les cours</a>
+            <a href="quiz.html">Les quiz</a>
+        </div>
 
+        <span class="footer-copy">© 2026 NET REVISION</span>
     </footer>
+
+
+    <!-- SCRIPT -->
+    <script>
+        lucide.createIcons();
+
+        const searchInput = document.getElementById("searchInput");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const levelFilter = document.getElementById("levelFilter");
+        const freeFilter = document.getElementById("freeFilter");
+
+        const cards = [...document.querySelectorAll(".course-card")];
+        const categoryTiles = document.querySelectorAll(".category-tile");
+        const courseGrid = document.getElementById("courseGrid");
+        const title = document.getElementById("materialsTitle");
+        const resultsCount = document.getElementById("resultsCount");
+        const emptyState = document.getElementById("emptyState");
+
+        let selectedCategory = "all";
+        let myCoursesOnly = false;
+
+        // Uniformise les accents pour faciliter la recherche.
+        function normalize(value) {
+            return value.toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        // Applique les filtres et actualise les résultats.
+        function applyFilters() {
+            const query = normalize(searchInput.value.trim());
+            const category = categoryFilter.value;
+            const level = levelFilter.value;
+            const freeOnly = freeFilter.checked;
+
+            let visible = 0;
+
+            cards.forEach(card => {
+                const text = normalize(
+                    card.dataset.title + " " +
+                    card.dataset.description + " " +
+                    card.textContent
+                );
+
+                const matchesCategory =
+                    category === "all" || card.dataset.category === category;
+
+                const matchesLevel =
+                    level === "all" || card.dataset.level === level;
+
+                const matchesFree =
+                    !freeOnly || card.dataset.free === "true";
+
+                const matchesSearch = !query || text.includes(query);
+
+                // "Mes cours" utilise ici les cours enregistrés localement.
+                const savedCourses = JSON.parse(
+                    localStorage.getItem("revnetMyCourses") || "[]"
+                );
+
+                const matchesMyCourses =
+                    !myCoursesOnly || savedCourses.includes(card.dataset.title);
+
+                const show =
+                    matchesCategory &&
+                    matchesLevel &&
+                    matchesFree &&
+                    matchesSearch &&
+                    matchesMyCourses;
+
+                card.hidden = !show;
+                if (show) visible++;
+            });
+
+            const categoryNames = {
+                all: "Tous les cours",
+                systemes: "Systèmes",
+                reseaux: "Réseaux",
+                securite: "Cybersécurité",
+                virtualisation: "Virtualisation",
+                supervision: "Supervision"
+            };
+
+            title.innerHTML =
+                `${categoryNames[category]} <span>(${visible})</span>`;
+
+            resultsCount.textContent =
+                `${String(visible).padStart(2, "0")} ressource${visible > 1 ? "s" : ""}`;
+
+            emptyState.hidden = visible !== 0;
+        }
+
+        // Recherche instantanée.
+        searchInput.addEventListener("input", applyFilters);
+
+        // Filtres déroulants.
+        categoryFilter.addEventListener("change", () => {
+            selectedCategory = categoryFilter.value;
+            categoryTiles.forEach(tile => {
+                tile.classList.toggle(
+                    "active",
+                    tile.dataset.category === selectedCategory
+                );
+            });
+            applyFilters();
+        });
+
+        levelFilter.addEventListener("change", applyFilters);
+        freeFilter.addEventListener("change", applyFilters);
+
+        // Catégories visuelles.
+        categoryTiles.forEach(tile => {
+            tile.addEventListener("click", () => {
+                selectedCategory = tile.dataset.category;
+                categoryFilter.value = selectedCategory;
+
+                categoryTiles.forEach(item => item.classList.remove("active"));
+                tile.classList.add("active");
+
+                applyFilters();
+            });
+        });
+
+        // Vue grille.
+        document.getElementById("gridView").addEventListener("click", () => {
+            courseGrid.classList.remove("list-mode");
+            document.getElementById("gridView").classList.add("active");
+            document.getElementById("listView").classList.remove("active");
+        });
+
+        // Vue liste.
+        document.getElementById("listView").addEventListener("click", () => {
+            courseGrid.classList.add("list-mode");
+            document.getElementById("listView").classList.add("active");
+            document.getElementById("gridView").classList.remove("active");
+        });
+
+        // Affichage des cours enregistrés.
+        document.getElementById("myCoursesButton").addEventListener("click", event => {
+            myCoursesOnly = !myCoursesOnly;
+            event.currentTarget.classList.toggle("selected", myCoursesOnly);
+            event.currentTarget.innerHTML = myCoursesOnly
+                ? 'TOUS LES COURS <i data-lucide="arrow-right"></i>'
+                : 'MES COURS <i data-lucide="arrow-right"></i>';
+
+            lucide.createIcons();
+            applyFilters();
+        });
+
+        // Réinitialisation.
+        document.getElementById("resetFilters").addEventListener("click", () => {
+            searchInput.value = "";
+            categoryFilter.value = "all";
+            levelFilter.value = "all";
+            freeFilter.checked = false;
+            myCoursesOnly = false;
+
+            document.getElementById("myCoursesButton").classList.remove("selected");
+            document.getElementById("myCoursesButton").innerHTML =
+                'MES COURS <i data-lucide="arrow-right"></i>';
+
+            categoryTiles.forEach(tile => {
+                tile.classList.toggle("active", tile.dataset.category === "all");
+            });
+
+            lucide.createIcons();
+            applyFilters();
+        });
+
+        applyFilters();
+    </script>
 
 </body>
 </html>
