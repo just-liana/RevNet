@@ -4,54 +4,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore les cours et ressources de révision du BTS SIO SISR sur Net Revision.">
-    <title>Les cours | Net Revision - BTS SIO SISR</title>
+    <meta name="description" content="Cours et ressources de révision BTS SIO SISR.">
+    <title>Les cours | Net Revision</title>
 
-    <!-- CSS général du site et CSS propre à la page Cours -->
+    <!-- Feuilles de style -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="cours.css">
 
-    <!-- Icônes Lucide -->
+    <!-- Bibliothèque d'icônes -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
-<body class="courses-page">
+<body>
 
-    <!-- ================================================= -->
-    <!--                    EN-TÊTE                        -->
-    <!-- ================================================= -->
+    <!-- ================= EN-TÊTE ================= -->
 
     <header class="hero">
 
-        <!-- Barre de navigation -->
         <nav class="navbar">
 
-            <!-- Logo -->
             <a href="index.html" class="logo">
-            
-                <!-- Symbole graphique du logo -->
                 <span class="logo-symbol">
                     <i></i>
                     <i></i>
                 </span>
-            
-                <!-- Nom du site -->
+
                 <span class="logo-name">
                     <strong>NET</strong><span>REVISION</span>
                 </span>
-            
             </a>
 
-             <!-- Navigation principale : uniquement 3 rubriques -->
             <ul class="nav-links">
-                <li><a href="index.html" class="active">ACCUEIL</a></li>
+                <li><a href="index.html">ACCUEIL</a></li>
                 <li><a href="cours.html" class="active">COURS</a></li>
                 <li><a href="maintenance.html?section=quiz">QUIZZ</a></li>
             </ul>
 
         </nav>
 
-        <!-- Contenu principal de l'en-tête -->
         <div class="hero-content">
 
             <p class="hero-subtitle">
@@ -64,38 +54,39 @@
             </h1>
 
             <h2>
-                Développe tes connaissances, entraîne-toi et avance à ton rythme.
+                Développe tes connaissances et avance à ton rythme.
             </h2>
 
             <p class="hero-description">
-                Bienvenue sur ton espace de révision dédié au BTS SIO
-                option Solutions d'Infrastructure, Systèmes et Réseaux.
-                Retrouve des ressources pour apprendre, comprendre
-                et préparer tes examens.
+                Retrouve ici toutes les ressources nécessaires
+                pour préparer ton BTS SIO option SISR :
+                systèmes, réseaux, cybersécurité et infrastructures.
             </p>
 
-            <a href="#espaces" class="btn-primary">
-                EXPLORER LES RÉVISIONS <span>↗</span>
+            <a href="#materials" class="btn-primary">
+                EXPLORER LES COURS <span>↗</span>
             </a>
 
         </div>
 
-        <!-- Élément décoratif -->
         <div class="hero-decoration hero-decoration-one"></div>
         <div class="hero-decoration hero-decoration-two"></div>
 
-        <!-- Indication de défilement -->
-        <a href="#espaces" class="scroll-indicator">
+        <a href="#materials" class="scroll-indicator">
             DÉCOUVRIR <span>↓</span>
         </a>
 
     </header>
 
 
+    <!-- ================= CONTENU ================= -->
+
     <main class="courses-container">
 
-        <!-- INTRODUCTION -->
+        <!-- Introduction -->
+
         <section class="courses-hero">
+
             <div class="eyebrow">
                 <span class="eyebrow-line"></span>
                 TON ESPACE D'APPRENTISSAGE
@@ -117,26 +108,29 @@
                 <span><i data-lucide="network"></i> Spécialité SISR</span>
                 <span><i data-lucide="graduation-cap"></i> BTS SIO</span>
             </div>
+
         </section>
 
 
-        <!-- BARRE DE RECHERCHE ET FILTRES -->
+        <!-- Recherche et filtres -->
+
         <section class="library-toolbar">
 
             <div class="search-box">
                 <i data-lucide="search"></i>
+
                 <input
                     type="search"
                     id="searchInput"
-                    placeholder="Rechercher un cours, un chapitre, une notion..."
+                    placeholder="Rechercher un cours, un chapitre..."
                     aria-label="Rechercher un cours"
                 >
-                <kbd>⌕</kbd>
             </div>
 
             <div class="toolbar-select">
                 <i data-lucide="layers"></i>
-                <select id="categoryFilter" aria-label="Filtrer par catégorie">
+
+                <select id="categoryFilter">
                     <option value="all">Catégories</option>
                     <option value="systemes">Systèmes</option>
                     <option value="reseaux">Réseaux</option>
@@ -146,9 +140,10 @@
                 </select>
             </div>
 
-            <div class="toolbar-select level-select">
+            <div class="toolbar-select">
                 <i data-lucide="signal"></i>
-                <select id="levelFilter" aria-label="Filtrer par niveau">
+
+                <select id="levelFilter">
                     <option value="all">Tous niveaux</option>
                     <option value="debutant">Débutant</option>
                     <option value="intermediaire">Intermédiaire</option>
@@ -165,16 +160,20 @@
             <button class="my-courses-button" id="myCoursesButton">
                 MES COURS <i data-lucide="arrow-right"></i>
             </button>
+
         </section>
 
 
-        <!-- CATÉGORIES -->
+        <!-- Catégories -->
+
         <section class="categories-section">
+
             <div class="section-title-row">
                 <div>
                     <span class="section-kicker">ORGANISE TES RÉVISIONS</span>
                     <h2>Explore par <span>catégorie.</span></h2>
                 </div>
+
                 <span class="section-counter">06 DOMAINES</span>
             </div>
 
@@ -217,13 +216,16 @@
                 </button>
 
             </div>
+
         </section>
 
 
-        <!-- BIBLIOTHÈQUE -->
+        <!-- Bibliothèque des cours -->
+
         <section class="materials-section" id="materials">
 
             <div class="materials-heading">
+
                 <div>
                     <span class="section-kicker">BIBLIOTHÈQUE DE RÉVISION</span>
                     <h2 id="materialsTitle">Tous les cours <span>(6)</span></h2>
@@ -236,17 +238,20 @@
                         <button class="view-btn active" id="gridView" aria-label="Vue en grille">
                             <i data-lucide="grid-2x2"></i>
                         </button>
+
                         <button class="view-btn" id="listView" aria-label="Vue en liste">
                             <i data-lucide="list"></i>
                         </button>
                     </div>
                 </div>
+
             </div>
 
 
             <div class="course-grid" id="courseGrid">
 
-                <!-- COURS 1 -->
+                <!-- Cours 1 -->
+
                 <article class="course-card"
                     data-category="systemes"
                     data-level="debutant"
@@ -263,15 +268,19 @@
                     </div>
 
                     <div class="course-info">
-                        <div class="course-category">SYSTÈMES <span> / LINUX</span></div>
+                        <div class="course-category">SYSTÈMES <span>/ LINUX</span></div>
                         <h3>Introduction à Linux</h3>
+
                         <p>
                             Découvre les bases de Linux, son fonctionnement,
                             les commandes essentielles et l'administration système.
                         </p>
+
                         <div class="course-tags">
-                            <span>LINUX</span><span>TERMINAL</span>
+                            <span>LINUX</span>
+                            <span>TERMINAL</span>
                         </div>
+
                         <div class="course-card-footer">
                             <span>6 chapitres</span>
                             <a href="#" class="course-link">CONSULTER <i data-lucide="arrow-right"></i></a>
@@ -280,7 +289,8 @@
                 </article>
 
 
-                <!-- COURS 2 -->
+                <!-- Cours 2 -->
+
                 <article class="course-card"
                     data-category="reseaux"
                     data-level="debutant"
@@ -297,15 +307,19 @@
                     </div>
 
                     <div class="course-info">
-                        <div class="course-category">RÉSEAUX <span> / ADRESSAGE</span></div>
+                        <div class="course-category">RÉSEAUX <span>/ ADRESSAGE</span></div>
                         <h3>Adressage IPv4</h3>
+
                         <p>
                             Comprends les adresses IP, les masques de sous-réseau
                             et apprends à réaliser des calculs de subnetting.
                         </p>
+
                         <div class="course-tags">
-                            <span>IPV4</span><span>SUBNETTING</span>
+                            <span>IPV4</span>
+                            <span>SUBNETTING</span>
                         </div>
+
                         <div class="course-card-footer">
                             <span>5 chapitres</span>
                             <a href="#" class="course-link">CONSULTER <i data-lucide="arrow-right"></i></a>
@@ -314,7 +328,8 @@
                 </article>
 
 
-                <!-- COURS 3 -->
+                <!-- Cours 3 -->
+
                 <article class="course-card"
                     data-category="securite"
                     data-level="intermediaire"
@@ -331,15 +346,19 @@
                     </div>
 
                     <div class="course-info">
-                        <div class="course-category">SÉCURITÉ <span> / PROTECTION</span></div>
+                        <div class="course-category">SÉCURITÉ <span>/ PROTECTION</span></div>
                         <h3>Cybersécurité et pare-feu</h3>
+
                         <p>
                             Étudie les principes de sécurité, le filtrage réseau,
                             les règles ACL et la protection des infrastructures.
                         </p>
+
                         <div class="course-tags">
-                            <span>FIREWALL</span><span>ACL</span>
+                            <span>FIREWALL</span>
+                            <span>ACL</span>
                         </div>
+
                         <div class="course-card-footer">
                             <span>7 chapitres</span>
                             <a href="#" class="course-link">CONSULTER <i data-lucide="arrow-right"></i></a>
@@ -348,7 +367,8 @@
                 </article>
 
 
-                <!-- COURS 4 -->
+                <!-- Cours 4 -->
+
                 <article class="course-card"
                     data-category="systemes"
                     data-level="intermediaire"
@@ -365,15 +385,19 @@
                     </div>
 
                     <div class="course-info">
-                        <div class="course-category">SYSTÈMES <span> / WINDOWS SERVER</span></div>
+                        <div class="course-category">SYSTÈMES <span>/ WINDOWS SERVER</span></div>
                         <h3>Active Directory</h3>
+
                         <p>
                             Maîtrise la gestion des domaines, des utilisateurs,
                             des groupes et des stratégies de groupe GPO.
                         </p>
+
                         <div class="course-tags">
-                            <span>WINDOWS</span><span>GPO</span>
+                            <span>WINDOWS</span>
+                            <span>GPO</span>
                         </div>
+
                         <div class="course-card-footer">
                             <span>8 chapitres</span>
                             <a href="#" class="course-link">CONSULTER <i data-lucide="arrow-right"></i></a>
@@ -382,7 +406,8 @@
                 </article>
 
 
-                <!-- COURS 5 -->
+                <!-- Cours 5 -->
+
                 <article class="course-card"
                     data-category="virtualisation"
                     data-level="intermediaire"
@@ -399,15 +424,19 @@
                     </div>
 
                     <div class="course-info">
-                        <div class="course-category">VIRTUALISATION <span> / INFRASTRUCTURE</span></div>
+                        <div class="course-category">VIRTUALISATION <span>/ INFRASTRUCTURE</span></div>
                         <h3>Comprendre la virtualisation</h3>
+
                         <p>
                             Découvre les machines virtuelles, les hyperviseurs
                             et les solutions de virtualisation professionnelles.
                         </p>
+
                         <div class="course-tags">
-                            <span>VMWARE</span><span>PROXMOX</span>
+                            <span>VMWARE</span>
+                            <span>PROXMOX</span>
                         </div>
+
                         <div class="course-card-footer">
                             <span>4 chapitres</span>
                             <a href="#" class="course-link">CONSULTER <i data-lucide="arrow-right"></i></a>
@@ -416,7 +445,8 @@
                 </article>
 
 
-                <!-- COURS 6 -->
+                <!-- Cours 6 -->
+
                 <article class="course-card"
                     data-category="supervision"
                     data-level="avance"
@@ -433,15 +463,19 @@
                     </div>
 
                     <div class="course-info">
-                        <div class="course-category">SUPERVISION <span> / MONITORING</span></div>
+                        <div class="course-category">SUPERVISION <span>/ MONITORING</span></div>
                         <h3>Supervision réseau</h3>
+
                         <p>
                             Apprends à surveiller les équipements, les services
                             et la disponibilité d'une infrastructure informatique.
                         </p>
+
                         <div class="course-tags">
-                            <span>ZABBIX</span><span>MONITORING</span>
+                            <span>ZABBIX</span>
+                            <span>MONITORING</span>
                         </div>
+
                         <div class="course-card-footer">
                             <span>5 chapitres</span>
                             <a href="#" class="course-link">CONSULTER <i data-lucide="arrow-right"></i></a>
@@ -450,6 +484,9 @@
                 </article>
 
             </div>
+
+
+            <!-- Aucun résultat -->
 
             <div class="empty-state" id="emptyState" hidden>
                 <i data-lucide="search-x"></i>
@@ -461,25 +498,32 @@
         </section>
 
 
-        <!-- BANDEAU QUIZ -->
+        <!-- Bandeau quiz -->
+
         <section class="courses-bottom-cta">
-            <div class="bottom-cta-icon"><i data-lucide="brain-circuit"></i></div>
+
+            <div class="bottom-cta-icon">
+                <i data-lucide="brain-circuit"></i>
+            </div>
+
             <div class="bottom-cta-text">
                 <span>PRÊT À PASSER À L'ÉTAPE SUIVANTE ?</span>
                 <h2>Apprends. <strong>Teste.</strong> Progresse.</h2>
-                <p>Vérifie tes connaissances avec les quiz de révision BTS SIO SISR.</p>
+                <p>
+                    Vérifie tes connaissances avec les quiz de révision BTS SIO SISR.
+                </p>
             </div>
+
             <a href="quiz.html" class="bottom-cta-button">
                 FAIRE UN QUIZ <i data-lucide="arrow-up-right"></i>
             </a>
+
         </section>
 
     </main>
 
 
-    <!-- ================================================= -->
-    <!--                    PIED DE PAGE                   -->
-    <!-- ================================================= -->
+    <!-- ================= PIED DE PAGE ================= -->
 
     <footer class="footer">
 
@@ -488,16 +532,14 @@
             <div class="footer-brand">
 
                 <a href="index.html" class="logo">
-                
                     <span class="logo-symbol">
                         <i></i>
                         <i></i>
                     </span>
-                
+
                     <span class="logo-name">
                         <strong>NET</strong><span>REVISION</span>
                     </span>
-                
                 </a>
 
                 <p>
@@ -507,48 +549,41 @@
 
             </div>
 
+
             <div class="footer-column">
-
                 <h4>EXPLORER</h4>
-
                 <a href="index.html">Accueil</a>
-                <a href="cours.html" ">Les cours</a>
+                <a href="cours.html" aria-current="page">Les cours</a>
                 <a href="maintenance.html?section=quiz">Les quiz</a>
                 <a href="maintenance.html?section=labs">Les Labs</a>
-
             </div>
+
 
             <div class="footer-column">
-
                 <h4>LE PROJET</h4>
-
-                <a href="#espaces">Notre plateforme</a>
-                <a href="#espaces">Nos ressources</a>
-
+                <a href="index.html#espaces">Notre plateforme</a>
+                <a href="index.html#espaces">Nos ressources</a>
             </div>
+
 
             <div class="footer-contact">
-
                 <h4>UNE QUESTION ?</h4>
-
-                <a href="mailto:contact@example.com">
-                    CONTACTER ↗
-                </a>
-
+                <a href="mailto:contact@example.com">CONTACTER ↗</a>
             </div>
 
         </div>
 
+
         <div class="footer-bottom">
-
             <p>© 2026 RÉVISION BTS SIO SISR — TOUS DROITS RÉSERVÉS</p>
-
             <p>FAIT POUR APPRENDRE. <span>✳</span></p>
-
         </div>
 
+    </footer>
 
-    <!-- SCRIPT -->
+
+    <!-- ================= JAVASCRIPT ================= -->
+
     <script>
         lucide.createIcons();
 
@@ -560,26 +595,30 @@
         const cards = [...document.querySelectorAll(".course-card")];
         const categoryTiles = document.querySelectorAll(".category-tile");
         const courseGrid = document.getElementById("courseGrid");
+
         const title = document.getElementById("materialsTitle");
         const resultsCount = document.getElementById("resultsCount");
         const emptyState = document.getElementById("emptyState");
 
-        let selectedCategory = "all";
         let myCoursesOnly = false;
 
-        // Uniformise les accents pour faciliter la recherche.
+        // Supprime les accents pour faciliter la recherche.
         function normalize(value) {
             return value.toLowerCase()
                 .normalize("NFD")
                 .replace(/[\u0300-\u036f]/g, "");
         }
 
-        // Applique les filtres et actualise les résultats.
+        // Applique tous les filtres.
         function applyFilters() {
             const query = normalize(searchInput.value.trim());
             const category = categoryFilter.value;
             const level = levelFilter.value;
             const freeOnly = freeFilter.checked;
+
+            const savedCourses = JSON.parse(
+                localStorage.getItem("revnetMyCourses") || "[]"
+            );
 
             let visible = 0;
 
@@ -591,23 +630,22 @@
                 );
 
                 const matchesCategory =
-                    category === "all" || card.dataset.category === category;
+                    category === "all" ||
+                    card.dataset.category === category;
 
                 const matchesLevel =
-                    level === "all" || card.dataset.level === level;
+                    level === "all" ||
+                    card.dataset.level === level;
 
                 const matchesFree =
                     !freeOnly || card.dataset.free === "true";
 
-                const matchesSearch = !query || text.includes(query);
-
-                // "Mes cours" utilise ici les cours enregistrés localement.
-                const savedCourses = JSON.parse(
-                    localStorage.getItem("revnetMyCourses") || "[]"
-                );
+                const matchesSearch =
+                    !query || text.includes(query);
 
                 const matchesMyCourses =
-                    !myCoursesOnly || savedCourses.includes(card.dataset.title);
+                    !myCoursesOnly ||
+                    savedCourses.includes(card.dataset.title);
 
                 const show =
                     matchesCategory &&
@@ -617,6 +655,7 @@
                     matchesMyCourses;
 
                 card.hidden = !show;
+
                 if (show) visible++;
             });
 
@@ -633,7 +672,7 @@
                 `${categoryNames[category]} <span>(${visible})</span>`;
 
             resultsCount.textContent =
-                `${String(visible).padStart(2, "0")} ressource${visible > 1 ? "s" : ""}`;
+                `${visible} ressource${visible > 1 ? "s" : ""}`;
 
             emptyState.hidden = visible !== 0;
         }
@@ -641,42 +680,44 @@
         // Recherche instantanée.
         searchInput.addEventListener("input", applyFilters);
 
-        // Filtres déroulants.
+        // Filtre déroulant des catégories.
         categoryFilter.addEventListener("change", () => {
-            selectedCategory = categoryFilter.value;
             categoryTiles.forEach(tile => {
                 tile.classList.toggle(
                     "active",
-                    tile.dataset.category === selectedCategory
+                    tile.dataset.category === categoryFilter.value
                 );
             });
+
             applyFilters();
         });
 
+        // Filtre par niveau et gratuité.
         levelFilter.addEventListener("change", applyFilters);
         freeFilter.addEventListener("change", applyFilters);
 
-        // Catégories visuelles.
+        // Clic sur les catégories.
         categoryTiles.forEach(tile => {
             tile.addEventListener("click", () => {
-                selectedCategory = tile.dataset.category;
-                categoryFilter.value = selectedCategory;
+                categoryFilter.value = tile.dataset.category;
 
-                categoryTiles.forEach(item => item.classList.remove("active"));
+                categoryTiles.forEach(item => {
+                    item.classList.remove("active");
+                });
+
                 tile.classList.add("active");
-
                 applyFilters();
             });
         });
 
-        // Vue grille.
+        // Vue en grille.
         document.getElementById("gridView").addEventListener("click", () => {
             courseGrid.classList.remove("list-mode");
             document.getElementById("gridView").classList.add("active");
             document.getElementById("listView").classList.remove("active");
         });
 
-        // Vue liste.
+        // Vue en liste.
         document.getElementById("listView").addEventListener("click", () => {
             courseGrid.classList.add("list-mode");
             document.getElementById("listView").classList.add("active");
@@ -686,7 +727,9 @@
         // Affichage des cours enregistrés.
         document.getElementById("myCoursesButton").addEventListener("click", event => {
             myCoursesOnly = !myCoursesOnly;
+
             event.currentTarget.classList.toggle("selected", myCoursesOnly);
+
             event.currentTarget.innerHTML = myCoursesOnly
                 ? 'TOUS LES COURS <i data-lucide="arrow-right"></i>'
                 : 'MES COURS <i data-lucide="arrow-right"></i>';
@@ -695,7 +738,7 @@
             applyFilters();
         });
 
-        // Réinitialisation.
+        // Réinitialisation des filtres.
         document.getElementById("resetFilters").addEventListener("click", () => {
             searchInput.value = "";
             categoryFilter.value = "all";
@@ -704,11 +747,15 @@
             myCoursesOnly = false;
 
             document.getElementById("myCoursesButton").classList.remove("selected");
+
             document.getElementById("myCoursesButton").innerHTML =
                 'MES COURS <i data-lucide="arrow-right"></i>';
 
             categoryTiles.forEach(tile => {
-                tile.classList.toggle("active", tile.dataset.category === "all");
+                tile.classList.toggle(
+                    "active",
+                    tile.dataset.category === "all"
+                );
             });
 
             lucide.createIcons();
