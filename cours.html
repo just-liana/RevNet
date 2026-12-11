@@ -1,18 +1,26 @@
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
+    <!-- Configuration générale -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cours et ressources de révision BTS SIO SISR.">
-    <title>Les cours | Net Revision</title>
 
-    <!-- Feuilles de style -->
+    <meta name="description"
+        content="Plateforme de révision dédiée au BTS SIO option SISR : cours, quiz et entraînements.">
+
+    <title>Révision BTS SIO | SISR</title>
+
+    <!-- Police Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Feuille de style -->
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="cours.css">
-
-    <!-- Bibliothèque d'icônes -->
-    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
@@ -68,9 +76,7 @@
             </h2>
 
             <p class="hero-description">
-                Bienvenue sur ton espace de révision dédié au BTS SIO
-                option Solutions d'Infrastructure, Systèmes et Réseaux.
-                Retrouve des ressources pour apprendre, comprendre
+                Ici, retrouve des ressources pour apprendre, comprendre
                 et préparer tes examens.
             </p>
 
@@ -92,6 +98,178 @@
     </header>
 
 
+    <!-- ================================================= -->
+    <!--                 CONTENU PRINCIPAL                 -->
+    <!-- ================================================= -->
+
+    <main>
+
+        <!-- Présentation des espaces de révision -->
+        <section class="learning-section" id="espaces">
+
+            <div class="section-heading">
+
+                <p class="section-subtitle">
+                    TON ESPACE D'APPRENTISSAGE
+                </p>
+
+                <h2>
+                    CHOISIS TON PROCHAIN <span>DÉFI.</span>
+                </h2>
+
+                <p class="section-description">
+                    Toutes les ressources nécessaires pour progresser
+                    dans ta formation BTS SIO SISR.
+                </p>
+
+            </div>
+
+
+            <!-- Cartes des différentes rubriques -->
+            <div class="cards-container">
+
+                <!-- CARTE COURS -->
+                <article class="feature-card course-card">
+
+                    <div class="card-top">
+                        <span class="card-number">01 / COURS</span>
+                        <span class="card-icon">📚</span>
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3>Apprends les bases.</h3>
+
+                        <p>
+                            Des cours et des fiches de révision pour
+                            maîtriser les systèmes, les réseaux et
+                            la cybersécurité.
+                        </p>
+
+                    </div>
+
+                    <a href="cours.html" " class="card-link">
+                        Découvrir les cours <span>↗</span>
+                    </a>
+
+                </article>
+
+
+                <!-- CARTE QUIZ -->
+                <article class="feature-card quiz-card">
+
+                    <div class="card-top">
+                        <span class="card-number">02 / QUIZZ</span>
+                        <span class="card-icon">🧠</span>
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3>Teste tes connaissances.</h3>
+
+                        <p>
+                            Entraîne-toi avec des questionnaires pour
+                            vérifier tes acquis et identifier
+                            tes points à améliorer.
+                        </p>
+
+                    </div>
+
+                    <a href="maintenance.html?section=quiz" class="card-link">
+                        Faire un quiz <span>↗</span>
+                    </a>
+
+                </article>
+
+            </div>
+
+
+            <!-- CARTE LABS : FONCTIONNALITÉ FUTURE -->
+            <article class="labs-card">
+
+                <div class="labs-content">
+
+                    <p class="labs-label">
+                        03 / LABS
+                        <span>BIENTÔT DISPONIBLE</span>
+                    </p>
+
+                    <h3>Passe à la pratique.</h3>
+
+                    <p>
+                        Des exercices pratiques pour expérimenter
+                        et mettre tes connaissances en application.
+                    </p>
+
+                </div>
+
+                <div class="labs-action">
+                    <a href="maintenance.html?section=labs">
+                        Découvrir les Labs <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="labs-icon">⚗️</div>
+
+            </article>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!--                 PRÉSENTATION SISR                 -->
+        <!-- ================================================= -->
+
+        <section class="about-section">
+
+            <div class="about-content">
+
+                <p class="section-subtitle">
+                    À PROPOS DE LA FORMATION
+                </p>
+
+                <h2>
+                    LE MONDE DES <span>SYSTÈMES</span> ET DES RÉSEAUX.
+                </h2>
+
+                <p>
+                    Le BTS SIO option SISR forme des techniciens capables
+                    de concevoir, installer, administrer et sécuriser
+                    les infrastructures informatiques.
+
+                    Cette plateforme a été créée pour centraliser
+                    les ressources de révision et accompagner
+                    les étudiants tout au long de leur apprentissage.
+                </p>
+
+                <a href="maintenance.html?section=cours" class="text-link">
+                    Commencer à apprendre <span>↗</span>
+                </a>
+
+            </div>
+
+            <!-- Illustration décorative représentant un réseau -->
+            <div class="about-visual">
+
+                <div class="network-circle circle-one"></div>
+                <div class="network-circle circle-two"></div>
+                <div class="network-circle circle-three"></div>
+
+                <div class="network-center">
+                    <span>NETWORK</span>
+                    <strong>SISR</strong>
+                </div>
+
+                <div class="network-label label-one">SYSTEMS</div>
+                <div class="network-label label-two">NETWORKS</div>
+                <div class="network-label label-three">SECURITY</div>
+
+            </div>
+
+        </section>
+
+    </main>
+
 
     <!-- ================================================= -->
     <!--                    PIED DE PAGE                   -->
@@ -104,14 +282,16 @@
             <div class="footer-brand">
 
                 <a href="index.html" class="logo">
+                
                     <span class="logo-symbol">
                         <i></i>
                         <i></i>
                     </span>
-
+                
                     <span class="logo-name">
                         <strong>NET</strong><span>REVISION</span>
                     </span>
+                
                 </a>
 
                 <p>
@@ -121,221 +301,47 @@
 
             </div>
 
-
             <div class="footer-column">
+
                 <h4>EXPLORER</h4>
+
                 <a href="index.html">Accueil</a>
-                <a href="cours.html" aria-current="page">Les cours</a>
+                <a href="cours.html" ">Les cours</a>
                 <a href="maintenance.html?section=quiz">Les quiz</a>
                 <a href="maintenance.html?section=labs">Les Labs</a>
-            </div>
 
+            </div>
 
             <div class="footer-column">
+
                 <h4>LE PROJET</h4>
-                <a href="index.html#espaces">Notre plateforme</a>
-                <a href="index.html#espaces">Nos ressources</a>
+
+                <a href="#espaces">Notre plateforme</a>
+                <a href="#espaces">Nos ressources</a>
+
             </div>
 
-
             <div class="footer-contact">
+
                 <h4>UNE QUESTION ?</h4>
-                <a href="mailto:contact@example.com">CONTACTER ↗</a>
+
+                <a href="mailto:contact@example.com">
+                    CONTACTER ↗
+                </a>
+
             </div>
 
         </div>
 
-
         <div class="footer-bottom">
+
             <p>© 2026 RÉVISION BTS SIO SISR — TOUS DROITS RÉSERVÉS</p>
+
             <p>FAIT POUR APPRENDRE. <span>✳</span></p>
+
         </div>
 
     </footer>
-
-
-    <!-- ================= JAVASCRIPT ================= -->
-
-    <script>
-        lucide.createIcons();
-
-        const searchInput = document.getElementById("searchInput");
-        const categoryFilter = document.getElementById("categoryFilter");
-        const levelFilter = document.getElementById("levelFilter");
-        const freeFilter = document.getElementById("freeFilter");
-
-        const cards = [...document.querySelectorAll(".course-card")];
-        const categoryTiles = document.querySelectorAll(".category-tile");
-        const courseGrid = document.getElementById("courseGrid");
-
-        const title = document.getElementById("materialsTitle");
-        const resultsCount = document.getElementById("resultsCount");
-        const emptyState = document.getElementById("emptyState");
-
-        let myCoursesOnly = false;
-
-        // Supprime les accents pour faciliter la recherche.
-        function normalize(value) {
-            return value.toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "");
-        }
-
-        // Applique tous les filtres.
-        function applyFilters() {
-            const query = normalize(searchInput.value.trim());
-            const category = categoryFilter.value;
-            const level = levelFilter.value;
-            const freeOnly = freeFilter.checked;
-
-            const savedCourses = JSON.parse(
-                localStorage.getItem("revnetMyCourses") || "[]"
-            );
-
-            let visible = 0;
-
-            cards.forEach(card => {
-                const text = normalize(
-                    card.dataset.title + " " +
-                    card.dataset.description + " " +
-                    card.textContent
-                );
-
-                const matchesCategory =
-                    category === "all" ||
-                    card.dataset.category === category;
-
-                const matchesLevel =
-                    level === "all" ||
-                    card.dataset.level === level;
-
-                const matchesFree =
-                    !freeOnly || card.dataset.free === "true";
-
-                const matchesSearch =
-                    !query || text.includes(query);
-
-                const matchesMyCourses =
-                    !myCoursesOnly ||
-                    savedCourses.includes(card.dataset.title);
-
-                const show =
-                    matchesCategory &&
-                    matchesLevel &&
-                    matchesFree &&
-                    matchesSearch &&
-                    matchesMyCourses;
-
-                card.hidden = !show;
-
-                if (show) visible++;
-            });
-
-            const categoryNames = {
-                all: "Tous les cours",
-                systemes: "Systèmes",
-                reseaux: "Réseaux",
-                securite: "Cybersécurité",
-                virtualisation: "Virtualisation",
-                supervision: "Supervision"
-            };
-
-            title.innerHTML =
-                `${categoryNames[category]} <span>(${visible})</span>`;
-
-            resultsCount.textContent =
-                `${visible} ressource${visible > 1 ? "s" : ""}`;
-
-            emptyState.hidden = visible !== 0;
-        }
-
-        // Recherche instantanée.
-        searchInput.addEventListener("input", applyFilters);
-
-        // Filtre déroulant des catégories.
-        categoryFilter.addEventListener("change", () => {
-            categoryTiles.forEach(tile => {
-                tile.classList.toggle(
-                    "active",
-                    tile.dataset.category === categoryFilter.value
-                );
-            });
-
-            applyFilters();
-        });
-
-        // Filtre par niveau et gratuité.
-        levelFilter.addEventListener("change", applyFilters);
-        freeFilter.addEventListener("change", applyFilters);
-
-        // Clic sur les catégories.
-        categoryTiles.forEach(tile => {
-            tile.addEventListener("click", () => {
-                categoryFilter.value = tile.dataset.category;
-
-                categoryTiles.forEach(item => {
-                    item.classList.remove("active");
-                });
-
-                tile.classList.add("active");
-                applyFilters();
-            });
-        });
-
-        // Vue en grille.
-        document.getElementById("gridView").addEventListener("click", () => {
-            courseGrid.classList.remove("list-mode");
-            document.getElementById("gridView").classList.add("active");
-            document.getElementById("listView").classList.remove("active");
-        });
-
-        // Vue en liste.
-        document.getElementById("listView").addEventListener("click", () => {
-            courseGrid.classList.add("list-mode");
-            document.getElementById("listView").classList.add("active");
-            document.getElementById("gridView").classList.remove("active");
-        });
-
-        // Affichage des cours enregistrés.
-        document.getElementById("myCoursesButton").addEventListener("click", event => {
-            myCoursesOnly = !myCoursesOnly;
-
-            event.currentTarget.classList.toggle("selected", myCoursesOnly);
-
-            event.currentTarget.innerHTML = myCoursesOnly
-                ? 'TOUS LES COURS <i data-lucide="arrow-right"></i>'
-                : 'MES COURS <i data-lucide="arrow-right"></i>';
-
-            lucide.createIcons();
-            applyFilters();
-        });
-
-        // Réinitialisation des filtres.
-        document.getElementById("resetFilters").addEventListener("click", () => {
-            searchInput.value = "";
-            categoryFilter.value = "all";
-            levelFilter.value = "all";
-            freeFilter.checked = false;
-            myCoursesOnly = false;
-
-            document.getElementById("myCoursesButton").classList.remove("selected");
-
-            document.getElementById("myCoursesButton").innerHTML =
-                'MES COURS <i data-lucide="arrow-right"></i>';
-
-            categoryTiles.forEach(tile => {
-                tile.classList.toggle(
-                    "active",
-                    tile.dataset.category === "all"
-                );
-            });
-
-            lucide.createIcons();
-            applyFilters();
-        });
-
-        applyFilters();
-    </script>
 
 </body>
 </html>
