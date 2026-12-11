@@ -22,6 +22,84 @@
     <!-- Feuille de style -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="cours.css">
+
+
+
+
+
+
+    
+document.addEventListener("DOMContentLoaded", () => {
+    const searchInput = document.getElementById("courseSearch");
+    const filterButtons = document.querySelectorAll(".catalog-filter");
+    const cards = document.querySelectorAll(".catalog-card");
+    const courseCount = document.getElementById("courseCount");
+    const noCourse = document.getElementById("noCourse");
+
+    let activeFilter = "all";
+
+    function filterCourses() {
+        const searchText = searchInput.value
+            .toLowerCase()
+            .trim()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const category = card.dataset.category;
+
+            const cardText = card.textContent
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+
+            const matchesCategory =
+                activeFilter === "all" || category === activeFilter;
+
+            const matchesSearch = cardText.includes(searchText);
+
+            const isVisible = matchesCategory && matchesSearch;
+
+            card.hidden = !isVisible;
+
+            if (isVisible) {
+                visibleCount++;
+            }
+        });
+
+        courseCount.textContent =
+            visibleCount + (visibleCount > 1 ? " cours disponibles" : " cours disponible");
+
+        noCourse.hidden = visibleCount !== 0;
+    }
+
+    // Gestion des boutons de catégorie
+    filterButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            activeFilter = button.dataset.filter;
+
+            filterButtons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            filterCourses();
+        });
+    });
+
+    // Gestion de la recherche
+    searchInput.addEventListener("input", filterCourses);
+
+    // Affichage initial
+    filterCourses();
+});
+
+
+
+    
 </head>
 
 <body>
@@ -379,67 +457,7 @@
 
 </main>
 
-
-/* ===================================================== */
-/*              RECHERCHE ET FILTRES DES COURS           */
-/* ===================================================== */
-
-const searchInput = document.getElementById("courseSearch");
-const filterButtons = document.querySelectorAll(".filter-btn");
-const courseCards = document.querySelectorAll(".catalog-card");
-const courseCount = document.getElementById("courseCount");
-const noCourse = document.getElementById("noCourse");
-
-let activeFilter = "all";
-
-// Filtrer les cours
-function filterCourses() {
-
-    const searchValue = searchInput.value.toLowerCase().trim();
-    let visibleCount = 0;
-
-    courseCards.forEach(card => {
-
-        const category = card.dataset.category;
-        const content = card.textContent.toLowerCase();
-
-        const matchesCategory =
-            activeFilter === "all" || category === activeFilter;
-
-        const matchesSearch = content.includes(searchValue);
-
-        const isVisible = matchesCategory && matchesSearch;
-
-        card.hidden = !isVisible;
-
-        if (isVisible) {
-            visibleCount++;
-        }
-    });
-
-    courseCount.textContent = visibleCount;
-    noCourse.hidden = visibleCount !== 0;
-}
-
-// Clic sur les catégories
-filterButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        filterButtons.forEach(btn => {
-            btn.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        activeFilter = button.dataset.filter;
-
-        filterCourses();
-    });
-});
-
-// Recherche en direct
-searchInput.addEventListener("input", filterCourses);
+    
 
 
 
