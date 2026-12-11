@@ -13,12 +13,25 @@ html {
     scroll-behavior: smooth;
 }
 
-body {
+/*body {
     font-family: 'Poppins', sans-serif;
     background: #f2f6fc;
     color: #07152d;
     overflow-x: hidden;
+}*/
+
+
+body {
+    background: linear-gradient(135deg, #080F1E, #0B1426);
+    color: #EAF1FF;
 }
+
+.course-card {
+    background: #101C32;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+}
+
 
 a {
     text-decoration: none;
