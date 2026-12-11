@@ -1,8 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
-    <!-- Configuration générale -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -18,10 +18,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
 
-    <!-- Feuille de style -->
+    <!-- Feuilles de style -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="cours.css">
-
 </head>
 
 <body>
@@ -32,26 +31,19 @@
 
     <header class="hero">
 
-        <!-- Barre de navigation -->
         <nav class="navbar">
 
-            <!-- Logo -->
             <a href="index.html" class="logo">
-
-                <!-- Symbole graphique du logo -->
                 <span class="logo-symbol">
                     <i></i>
                     <i></i>
                 </span>
 
-                <!-- Nom du site -->
                 <span class="logo-name">
                     <strong>NET</strong><span>REVISION</span>
                 </span>
-
             </a>
 
-            <!-- Navigation principale : uniquement 3 rubriques -->
             <ul class="nav-links">
                 <li><a href="index.html">ACCUEIL</a></li>
                 <li><a href="cours.html" class="active">COURS</a></li>
@@ -60,7 +52,6 @@
 
         </nav>
 
-        <!-- Contenu principal de l'en-tête -->
         <div class="hero-content">
 
             <p class="hero-subtitle">
@@ -81,18 +72,16 @@
                 et préparer tes examens.
             </p>
 
-            <a href="#espaces" class="btn-primary">
+            <a href="#catalog-content" class="btn-primary">
                 EXPLORER LES RÉVISIONS <span>↗</span>
             </a>
 
         </div>
 
-        <!-- Élément décoratif -->
         <div class="hero-decoration hero-decoration-one"></div>
         <div class="hero-decoration hero-decoration-two"></div>
 
-        <!-- Indication de défilement -->
-        <a href="#espaces" class="scroll-indicator">
+        <a href="#catalog-content" class="scroll-indicator">
             DÉCOUVRIR <span>↓</span>
         </a>
 
@@ -103,400 +92,356 @@
     <!--                 CONTENU PRINCIPAL                 -->
     <!-- ================================================= -->
 
-    <main class="catalog-page">
+    <main>
 
-        <!-- INTRODUCTION -->
-        <section class="catalog-hero">
+        <!-- ================================================= -->
+        <!--              BIBLIOTHÈQUE DE COURS               -->
+        <!-- ================================================= -->
 
-            <div class="catalog-intro">
-                <p class="catalog-eyebrow">ESPACE APPRENTISSAGE</p>
+        <div class="catalog-page">
 
-                <h1>
-                    Explore tes <span>cours.</span>
-                </h1>
+            <!-- INTRODUCTION -->
+            <section class="catalog-hero">
 
-                <p class="catalog-description">
-                    Retrouve toutes les ressources nécessaires pour progresser
-                    en BTS SIO SISR. Révise à ton rythme et développe tes
-                    compétences en informatique.
-                </p>
-            </div>
+                <div class="catalog-intro">
 
-            <div class="catalog-decoration">
-                <div class="catalog-circle circle-large"></div>
-                <div class="catalog-circle circle-medium"></div>
-                <div class="catalog-circle circle-small"></div>
-                <span class="catalog-decoration-text">SISR</span>
-            </div>
-
-        </section>
-
-
-        <!-- BIBLIOTHÈQUE DE COURS -->
-        <section class="catalog-content">
-
-            <!-- TITRE ET RECHERCHE -->
-            <div class="catalog-heading">
-
-                <div>
-                    <p class="catalog-eyebrow">TA BIBLIOTHÈQUE</p>
-                    <h2>Tous les <span>cours</span></h2>
-                    <p class="catalog-subtitle">
-                        Choisis une matière pour commencer tes révisions.
+                    <p class="catalog-eyebrow">
+                        ESPACE APPRENTISSAGE
                     </p>
+
+                    <h1>
+                        Explore tes <span>cours.</span>
+                    </h1>
+
+                    <p class="catalog-description">
+                        Retrouve toutes les ressources nécessaires pour progresser
+                        en BTS SIO SISR. Révise à ton rythme et développe tes
+                        compétences en informatique.
+                    </p>
+
                 </div>
 
-                <div class="catalog-search">
-                    <span>⌕</span>
-                    <input
-                        type="search"
-                        id="courseSearch"
-                        placeholder="Rechercher un cours..."
-                        aria-label="Rechercher un cours"
-                    >
+                <div class="catalog-decoration">
+                    <div class="catalog-circle circle-large"></div>
+                    <div class="catalog-circle circle-medium"></div>
+                    <div class="catalog-circle circle-small"></div>
+                    <span class="catalog-decoration-text">SISR</span>
                 </div>
 
-            </div>
+            </section>
 
 
-            <!-- FILTRES -->
-            <div class="catalog-filters">
+            <!-- BIBLIOTHÈQUE -->
+            <section class="catalog-content" id="catalog-content">
 
-                <button class="filter-btn active" data-filter="all">
-                    Tous les cours
-                </button>
+                <!-- TITRE ET RECHERCHE -->
+                <div class="catalog-heading">
 
-                <button class="filter-btn" data-filter="systemes">
-                    Systèmes
-                </button>
+                    <div>
+                        <p class="catalog-eyebrow">TA BIBLIOTHÈQUE</p>
 
-                <button class="filter-btn" data-filter="reseaux">
-                    Réseaux
-                </button>
+                        <h2>
+                            Tous les <span>cours</span>
+                        </h2>
 
-                <button class="filter-btn" data-filter="securite">
-                    Sécurité
-                </button>
+                        <p class="catalog-subtitle">
+                            Choisis une matière pour commencer tes révisions.
+                        </p>
+                    </div>
 
-                <button class="filter-btn" data-filter="virtualisation">
-                    Virtualisation
-                </button>
+                    <div class="catalog-search">
+                        <span>⌕</span>
 
-                <button class="filter-btn" data-filter="supervision">
-                    Supervision
-                </button>
+                        <input
+                            type="search"
+                            id="courseSearch"
+                            placeholder="Rechercher un cours..."
+                            aria-label="Rechercher un cours"
+                        >
+                    </div>
 
-            </div>
+                </div>
 
 
-            <!-- NOMBRE DE RÉSULTATS -->
-            <div class="catalog-results">
+                <!-- FILTRES -->
+                <div class="catalog-filters">
+
+                    <button type="button" class="filter-btn active" data-filter="all">
+                        Tous les cours
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="systemes">
+                        Systèmes
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="reseaux">
+                        Réseaux
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="securite">
+                        Sécurité
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="virtualisation">
+                        Virtualisation
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="supervision">
+                        Supervision
+                    </button>
+
+                </div>
+
+
+                <!-- NOMBRE DE RÉSULTATS -->
+                <div class="catalog-results">
+
+                    <p>
+                        <span id="courseCount">6</span>
+                        <span id="courseLabel">cours disponibles</span>
+                    </p>
+
+                    <span class="catalog-results-line"></span>
+
+                </div>
+
+
+                <!-- GRILLE DES COURS -->
+                <div class="catalog-grid" id="courseGrid">
+
+
+                    <!-- COURS 1 -->
+                    <article class="catalog-card" data-category="systemes">
+
+                        <div class="catalog-card-top">
+                            <div class="catalog-icon">⌘</div>
+                            <span class="catalog-number">01</span>
+                        </div>
+
+                        <span class="catalog-tag">SYSTÈMES</span>
+
+                        <h3>Administration Linux</h3>
+
+                        <p>
+                            Découvre les commandes essentielles, la gestion des
+                            utilisateurs, des permissions et des services Linux.
+                        </p>
+
+                        <div class="catalog-card-footer">
+                            <span>Débutant</span>
+
+                            <a href="#" class="catalog-link">
+                                Consulter <span>→</span>
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <!-- COURS 2 -->
+                    <article class="catalog-card" data-category="reseaux">
+
+                        <div class="catalog-card-top">
+                            <div class="catalog-icon">⌁</div>
+                            <span class="catalog-number">02</span>
+                        </div>
+
+                        <span class="catalog-tag">RÉSEAUX</span>
+
+                        <h3>Adressage IPv4</h3>
+
+                        <p>
+                            Comprends les adresses IP, les masques de sous-réseau,
+                            le découpage réseau et les calculs CIDR.
+                        </p>
+
+                        <div class="catalog-card-footer">
+                            <span>Débutant</span>
+
+                            <a href="#" class="catalog-link">
+                                Consulter <span>→</span>
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <!-- COURS 3 -->
+                    <article class="catalog-card" data-category="securite">
+
+                        <div class="catalog-card-top">
+                            <div class="catalog-icon">◇</div>
+                            <span class="catalog-number">03</span>
+                        </div>
+
+                        <span class="catalog-tag">SÉCURITÉ</span>
+
+                        <h3>Cybersécurité</h3>
+
+                        <p>
+                            Étudie les principales menaces informatiques,
+                            les vulnérabilités et les mécanismes de protection.
+                        </p>
+
+                        <div class="catalog-card-footer">
+                            <span>Intermédiaire</span>
+
+                            <a href="#" class="catalog-link">
+                                Consulter <span>→</span>
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <!-- COURS 4 -->
+                    <article class="catalog-card" data-category="systemes">
+
+                        <div class="catalog-card-top">
+                            <div class="catalog-icon">▣</div>
+                            <span class="catalog-number">04</span>
+                        </div>
+
+                        <span class="catalog-tag">SYSTÈMES</span>
+
+                        <h3>Active Directory</h3>
+
+                        <p>
+                            Apprends à gérer un domaine Windows, les utilisateurs,
+                            les groupes et les stratégies de groupe.
+                        </p>
+
+                        <div class="catalog-card-footer">
+                            <span>Intermédiaire</span>
+
+                            <a href="#" class="catalog-link">
+                                Consulter <span>→</span>
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <!-- COURS 5 -->
+                    <article class="catalog-card" data-category="virtualisation">
+
+                        <div class="catalog-card-top">
+                            <div class="catalog-icon">▱</div>
+                            <span class="catalog-number">05</span>
+                        </div>
+
+                        <span class="catalog-tag">VIRTUALISATION</span>
+
+                        <h3>Virtualisation</h3>
+
+                        <p>
+                            Découvre les machines virtuelles, les hyperviseurs
+                            et les environnements virtualisés.
+                        </p>
+
+                        <div class="catalog-card-footer">
+                            <span>Intermédiaire</span>
+
+                            <a href="#" class="catalog-link">
+                                Consulter <span>→</span>
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <!-- COURS 6 -->
+                    <article class="catalog-card" data-category="supervision">
+
+                        <div class="catalog-card-top">
+                            <div class="catalog-icon">⌁</div>
+                            <span class="catalog-number">06</span>
+                        </div>
+
+                        <span class="catalog-tag">SUPERVISION</span>
+
+                        <h3>Supervision réseau</h3>
+
+                        <p>
+                            Apprends à surveiller les équipements, analyser
+                            les performances et détecter les incidents.
+                        </p>
+
+                        <div class="catalog-card-footer">
+                            <span>Avancé</span>
+
+                            <a href="#" class="catalog-link">
+                                Consulter <span>→</span>
+                            </a>
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- AUCUN RÉSULTAT -->
+                <p class="catalog-empty" id="noCourse" hidden>
+                    Aucun cours ne correspond à ta recherche.
+                </p>
+
+            </section>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!--                 PRÉSENTATION SISR                 -->
+        <!-- ================================================= -->
+
+        <section class="about-section">
+
+            <div class="about-content">
+
+                <p class="section-subtitle">
+                    À PROPOS DE LA FORMATION
+                </p>
+
+                <h2>
+                    LE MONDE DES <span>SYSTÈMES</span> ET DES RÉSEAUX.
+                </h2>
+
                 <p>
-                    <span id="courseCount">6</span>
-                    <span id="courseLabel">cours disponibles</span>
+                    Le BTS SIO option SISR forme des techniciens capables
+                    de concevoir, installer, administrer et sécuriser
+                    les infrastructures informatiques.
+
+                    Cette plateforme a été créée pour centraliser
+                    les ressources de révision et accompagner
+                    les étudiants tout au long de leur apprentissage.
                 </p>
-                <span class="catalog-results-line"></span>
-            </div>
 
-
-            <!-- GRILLE DES COURS -->
-            <div class="catalog-grid" id="courseGrid">
-
-                <!-- COURS 1 -->
-                <article class="catalog-card" data-category="systemes">
-
-                    <div class="catalog-card-top">
-                        <div class="catalog-icon">⌘</div>
-                        <span class="catalog-number">01</span>
-                    </div>
-
-                    <span class="catalog-tag">SYSTÈMES</span>
-
-                    <h3>Administration Linux</h3>
-
-                    <p>
-                        Découvre les commandes essentielles, la gestion des
-                        utilisateurs, des permissions et des services Linux.
-                    </p>
-
-                    <div class="catalog-card-footer">
-                        <span>Débutant</span>
-                        <a href="#" class="catalog-link">
-                            Consulter <span>→</span>
-                        </a>
-                    </div>
-
-                </article>
-
-
-                <!-- COURS 2 -->
-                <article class="catalog-card" data-category="reseaux">
-
-                    <div class="catalog-card-top">
-                        <div class="catalog-icon">⌁</div>
-                        <span class="catalog-number">02</span>
-                    </div>
-
-                    <span class="catalog-tag">RÉSEAUX</span>
-
-                    <h3>Adressage IPv4</h3>
-
-                    <p>
-                        Comprends les adresses IP, les masques de sous-réseau,
-                        le découpage réseau et les calculs CIDR.
-                    </p>
-
-                    <div class="catalog-card-footer">
-                        <span>Débutant</span>
-                        <a href="#" class="catalog-link">
-                            Consulter <span>→</span>
-                        </a>
-                    </div>
-
-                </article>
-
-
-                <!-- COURS 3 -->
-                <article class="catalog-card" data-category="securite">
-
-                    <div class="catalog-card-top">
-                        <div class="catalog-icon">◇</div>
-                        <span class="catalog-number">03</span>
-                    </div>
-
-                    <span class="catalog-tag">SÉCURITÉ</span>
-
-                    <h3>Cybersécurité</h3>
-
-                    <p>
-                        Étudie les principales menaces informatiques,
-                        les vulnérabilités et les mécanismes de protection.
-                    </p>
-
-                    <div class="catalog-card-footer">
-                        <span>Intermédiaire</span>
-                        <a href="#" class="catalog-link">
-                            Consulter <span>→</span>
-                        </a>
-                    </div>
-
-                </article>
-
-
-                <!-- COURS 4 -->
-                <article class="catalog-card" data-category="systemes">
-
-                    <div class="catalog-card-top">
-                        <div class="catalog-icon">▣</div>
-                        <span class="catalog-number">04</span>
-                    </div>
-
-                    <span class="catalog-tag">SYSTÈMES</span>
-
-                    <h3>Active Directory</h3>
-
-                    <p>
-                        Apprends à gérer un domaine Windows, les utilisateurs,
-                        les groupes et les stratégies de groupe.
-                    </p>
-
-                    <div class="catalog-card-footer">
-                        <span>Intermédiaire</span>
-                        <a href="#" class="catalog-link">
-                            Consulter <span>→</span>
-                        </a>
-                    </div>
-
-                </article>
-
-
-                <!-- COURS 5 -->
-                <article class="catalog-card" data-category="virtualisation">
-
-                    <div class="catalog-card-top">
-                        <div class="catalog-icon">▱</div>
-                        <span class="catalog-number">05</span>
-                    </div>
-
-                    <span class="catalog-tag">VIRTUALISATION</span>
-
-                    <h3>Virtualisation</h3>
-
-                    <p>
-                        Découvre les machines virtuelles, les hyperviseurs
-                        et les environnements virtualisés.
-                    </p>
-
-                    <div class="catalog-card-footer">
-                        <span>Intermédiaire</span>
-                        <a href="#" class="catalog-link">
-                            Consulter <span>→</span>
-                        </a>
-                    </div>
-
-                </article>
-
-
-                <!-- COURS 6 -->
-                <article class="catalog-card" data-category="supervision">
-
-                    <div class="catalog-card-top">
-                        <div class="catalog-icon">◉</div>
-                        <span class="catalog-number">06</span>
-                    </div>
-
-                    <span class="catalog-tag">SUPERVISION</span>
-
-                    <h3>Supervision réseau</h3>
-
-                    <p>
-                        Apprends à surveiller les équipements, analyser
-                        les performances et détecter les incidents.
-                    </p>
-
-                    <div class="catalog-card-footer">
-                        <span>Avancé</span>
-                        <a href="#" class="catalog-link">
-                            Consulter <span>→</span>
-                        </a>
-                    </div>
-
-                </article>
+                <a href="maintenance.html?section=cours" class="text-link">
+                    Commencer à apprendre <span>↗</span>
+                </a>
 
             </div>
 
+            <div class="about-visual">
 
-            <!-- MESSAGE SI AUCUN RÉSULTAT -->
-            <p class="catalog-empty" id="noCourse" hidden>
-                Aucun cours ne correspond à ta recherche.
-            </p>
+                <div class="network-circle circle-one"></div>
+                <div class="network-circle circle-two"></div>
+                <div class="network-circle circle-three"></div>
+
+                <div class="network-center">
+                    <span>NETWORK</span>
+                    <strong>SISR</strong>
+                </div>
+
+                <div class="network-label label-one">SYSTEMS</div>
+                <div class="network-label label-two">NETWORKS</div>
+                <div class="network-label label-three">SECURITY</div>
+
+            </div>
 
         </section>
 
     </main>
-
-
-    <!-- ================================================= -->
-    <!--                 SCRIPT RECHERCHE / FILTRES        -->
-    <!-- ================================================= -->
-
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const searchInput = document.getElementById("courseSearch");
-            const filterButtons = document.querySelectorAll(".filter-btn");
-            const cards = document.querySelectorAll(".catalog-card");
-            const courseCount = document.getElementById("courseCount");
-            const courseLabel = document.getElementById("courseLabel");
-            const noCourse = document.getElementById("noCourse");
-
-            let activeFilter = "all";
-
-            // Supprime les accents et passe en minuscules
-            const normalize = (text) =>
-                text.toLowerCase()
-                    .normalize("NFD")
-                    .replace(/[\u0300-\u036f]/g, "");
-
-            function filterCourses() {
-                const searchText = normalize(searchInput.value.trim());
-                let visibleCount = 0;
-
-                cards.forEach(card => {
-                    // La recherche porte sur la catégorie, le titre et la description
-                    const searchable = normalize(
-                        card.querySelector(".catalog-tag").textContent + " " +
-                        card.querySelector("h3").textContent + " " +
-                        card.querySelector("p").textContent
-                    );
-
-                    const matchesCategory =
-                        activeFilter === "all" || card.dataset.category === activeFilter;
-                    const matchesSearch = searchable.includes(searchText);
-                    const isVisible = matchesCategory && matchesSearch;
-
-                    card.hidden = !isVisible;
-                    if (isVisible) visibleCount++;
-                });
-
-                courseCount.textContent = visibleCount;
-                courseLabel.textContent =
-                    visibleCount > 1 ? "cours disponibles" : "cours disponible";
-
-                noCourse.hidden = visibleCount !== 0;
-            }
-
-            // Boutons de catégorie
-            filterButtons.forEach(button => {
-                button.addEventListener("click", () => {
-                    activeFilter = button.dataset.filter;
-
-                    filterButtons.forEach(btn => btn.classList.remove("active"));
-                    button.classList.add("active");
-
-                    filterCourses();
-                });
-            });
-
-            // Barre de recherche
-            searchInput.addEventListener("input", filterCourses);
-
-            // Affichage initial
-            filterCourses();
-        });
-    </script>
-
-
-    <!-- ================================================= -->
-    <!--                 PRÉSENTATION SISR                 -->
-    <!-- ================================================= -->
-
-    <section class="about-section">
-
-        <div class="about-content">
-
-            <p class="section-subtitle">
-                À PROPOS DE LA FORMATION
-            </p>
-
-            <h2>
-                LE MONDE DES <span>SYSTÈMES</span> ET DES RÉSEAUX.
-            </h2>
-
-            <p>
-                Le BTS SIO option SISR forme des techniciens capables
-                de concevoir, installer, administrer et sécuriser
-                les infrastructures informatiques.
-
-                Cette plateforme a été créée pour centraliser
-                les ressources de révision et accompagner
-                les étudiants tout au long de leur apprentissage.
-            </p>
-
-            <a href="maintenance.html?section=cours" class="text-link">
-                Commencer à apprendre <span>↗</span>
-            </a>
-
-        </div>
-
-        <!-- Illustration décorative représentant un réseau -->
-        <div class="about-visual">
-
-            <div class="network-circle circle-one"></div>
-            <div class="network-circle circle-two"></div>
-            <div class="network-circle circle-three"></div>
-
-            <div class="network-center">
-                <span>NETWORK</span>
-                <strong>SISR</strong>
-            </div>
-
-            <div class="network-label label-one">SYSTEMS</div>
-            <div class="network-label label-two">NETWORKS</div>
-            <div class="network-label label-three">SECURITY</div>
-
-        </div>
-
-    </section>
 
 
     <!-- ================================================= -->
@@ -544,8 +489,8 @@
 
                 <h4>LE PROJET</h4>
 
-                <a href="#espaces">Notre plateforme</a>
-                <a href="#espaces">Nos ressources</a>
+                <a href="#catalog-content">Notre plateforme</a>
+                <a href="#catalog-content">Nos ressources</a>
 
             </div>
 
@@ -570,6 +515,104 @@
         </div>
 
     </footer>
+
+
+    <!-- ================================================= -->
+    <!--            JAVASCRIPT BIBLIOTHÈQUE                -->
+    <!-- ================================================= -->
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const searchInput = document.getElementById("courseSearch");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const cards = document.querySelectorAll(".catalog-card");
+        const courseCount = document.getElementById("courseCount");
+        const courseLabel = document.getElementById("courseLabel");
+        const noCourse = document.getElementById("noCourse");
+
+        let activeFilter = "all";
+
+        // Supprimer les accents et uniformiser le texte
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+        }
+
+        // Fonction principale de filtrage
+        function filterCourses() {
+
+            const searchText = normalizeText(searchInput.value);
+            let visibleCount = 0;
+
+            cards.forEach(function (card) {
+
+                const category = card.dataset.category;
+                const cardText = normalizeText(card.textContent);
+
+                const matchesCategory =
+                    activeFilter === "all" || category === activeFilter;
+
+                const matchesSearch =
+                    cardText.includes(searchText);
+
+                const isVisible = matchesCategory && matchesSearch;
+
+                card.hidden = !isVisible;
+
+                if (isVisible) {
+                    visibleCount++;
+                }
+
+            });
+
+            // Mise à jour du compteur
+            courseCount.textContent = visibleCount;
+
+            courseLabel.textContent =
+                visibleCount > 1 ? "cours disponibles" : "cours disponible";
+
+            // Message si aucun cours
+            noCourse.hidden = visibleCount !== 0;
+
+        }
+
+
+        // Gestion des boutons
+        filterButtons.forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                activeFilter = button.dataset.filter;
+
+                // Retirer la classe active de tous les boutons
+                filterButtons.forEach(function (btn) {
+                    btn.classList.remove("active");
+                });
+
+                // Activer le bouton sélectionné
+                button.classList.add("active");
+
+                // Actualiser les cours
+                filterCourses();
+
+            });
+
+        });
+
+
+        // Recherche à chaque saisie
+        searchInput.addEventListener("input", filterCourses);
+
+
+        // Affichage initial
+        filterCourses();
+
+    });
+    </script>
 
 </body>
 </html>
