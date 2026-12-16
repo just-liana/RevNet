@@ -22,6 +22,176 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="cours.css">
 
+    <!-- Styles du bloc « Mes dossiers » (adapte les couleurs à ta palette) -->
+    <style>
+        .folders {
+            --folder-accent: #7cffb2;
+            margin: 0 0 32px;
+            padding: 20px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+        }
+
+        .folders [hidden] { display: none !important; }
+
+        .folders-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .folders-header h3 {
+            margin: 0;
+            font-size: 1rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .folders-add { position: relative; }
+
+        .folders-plus {
+            width: 40px;
+            height: 40px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--folder-accent);
+            color: #0a0a0a;
+            font-size: 1.6rem;
+            font-weight: 600;
+            line-height: 1;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .folders-plus:hover { transform: rotate(90deg) scale(1.05); }
+
+        .folders-menu {
+            position: absolute;
+            right: 0;
+            top: 48px;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            min-width: 210px;
+            padding: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: #111;
+        }
+
+        .folders-menu button {
+            padding: 10px 14px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .folders-menu button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+        .folders-menu button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .folders-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .folders-form input,
+        .folders-form select {
+            flex: 1 1 180px;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+        }
+
+        .folders-form select option { color: #111; }
+
+        .folders-form button {
+            padding: 10px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .folders-form button[type="submit"] {
+            border-color: var(--folder-accent);
+            background: var(--folder-accent);
+            color: #0a0a0a;
+            font-weight: 600;
+        }
+
+        .folder-tree,
+        .folder-tree ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .folder-tree { margin-top: 16px; }
+        .folder-tree ul { margin-left: 22px; border-left: 1px dashed rgba(255, 255, 255, 0.2); padding-left: 10px; }
+
+        .folder-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 0;
+        }
+
+        .folder-toggle,
+        .folder-delete {
+            width: 26px;
+            height: 26px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .folder-toggle:hover,
+        .folder-delete:hover { opacity: 1; background: rgba(255, 255, 255, 0.1); }
+        .folder-toggle[disabled] { visibility: hidden; }
+
+        .folder-name {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .folder-name:hover { background: rgba(255, 255, 255, 0.08); }
+        .folder-name.selected { border-color: var(--folder-accent); color: var(--folder-accent); }
+
+        .folder-delete.confirm {
+            width: auto;
+            padding: 0 8px;
+            background: #ff5c5c;
+            color: #0a0a0a;
+            opacity: 1;
+            font-size: 0.8rem;
+        }
+
+        .folders-empty { margin: 16px 0 0; opacity: 0.6; }
+    </style>
+
 </head>
 
 <body>
@@ -185,6 +355,40 @@
                 <button class="filter-btn" data-filter="supervision">
                     Supervision
                 </button>
+
+            </div>
+
+
+            <!-- MES DOSSIERS -->
+            <div class="folders" id="folders">
+
+                <div class="folders-header">
+                    <h3>Mes dossiers</h3>
+
+                    <div class="folders-add">
+                        <button type="button" class="folders-plus" id="foldersPlus"
+                            aria-label="Ajouter un dossier" aria-expanded="false">+</button>
+
+                        <div class="folders-menu" id="foldersMenu" hidden>
+                            <button type="button" data-action="folder">📁 Nouveau dossier</button>
+                            <button type="button" data-action="subfolder" id="subfolderBtn">↳ Nouveau sous-dossier</button>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="folders-form" id="foldersForm" hidden>
+                    <input type="text" id="folderName" placeholder="Nom du dossier" maxlength="40"
+                        aria-label="Nom du dossier" required>
+                    <select id="folderParent" aria-label="Dossier parent" hidden></select>
+                    <button type="submit">Créer</button>
+                    <button type="button" id="folderCancel">Annuler</button>
+                </form>
+
+                <ul class="folder-tree" id="folderTree"></ul>
+
+                <p class="folders-empty" id="foldersEmpty">
+                    Aucun dossier pour l'instant. Clique sur + pour en créer un.
+                </p>
 
             </div>
 
@@ -444,6 +648,243 @@
 
             // Affichage initial
             filterCourses();
+        })();
+    </script>
+
+
+    <!-- ================================================= -->
+    <!--                 SCRIPT DOSSIERS                   -->
+    <!-- ================================================= -->
+
+    <script>
+        (function () {
+            const STORAGE_KEY = "netrevision-folders";
+
+            const plusBtn = document.getElementById("foldersPlus");
+            const menu = document.getElementById("foldersMenu");
+            const subfolderBtn = document.getElementById("subfolderBtn");
+            const form = document.getElementById("foldersForm");
+            const nameInput = document.getElementById("folderName");
+            const parentSelect = document.getElementById("folderParent");
+            const cancelBtn = document.getElementById("folderCancel");
+            const tree = document.getElementById("folderTree");
+            const emptyMsg = document.getElementById("foldersEmpty");
+
+            let folders = load();       // [{ id, name, parentId }]
+            let mode = "folder";        // "folder" ou "subfolder"
+            let selectedId = null;
+            const collapsed = new Set();
+
+            /* ---------- Sauvegarde (localStorage, sans erreur si indisponible) ---------- */
+            function load() {
+                try {
+                    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                    return Array.isArray(data) ? data : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function save() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(folders));
+                } catch (e) { /* stockage indisponible : on ignore */ }
+            }
+
+            const newId = () =>
+                Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+            const childrenOf = (parentId) =>
+                folders.filter(f => f.parentId === parentId);
+
+            /* ---------- Affichage de l'arborescence ---------- */
+            function buildList(parentId) {
+                const ul = document.createElement("ul");
+
+                childrenOf(parentId).forEach(folder => {
+                    const children = childrenOf(folder.id);
+                    const isCollapsed = collapsed.has(folder.id);
+
+                    const li = document.createElement("li");
+                    const row = document.createElement("div");
+                    row.className = "folder-row";
+
+                    // Flèche pour plier / déplier
+                    const toggle = document.createElement("button");
+                    toggle.type = "button";
+                    toggle.className = "folder-toggle";
+                    toggle.textContent = isCollapsed ? "▸" : "▾";
+                    toggle.disabled = children.length === 0;
+                    toggle.setAttribute("aria-label", "Plier ou déplier");
+                    toggle.addEventListener("click", () => {
+                        if (collapsed.has(folder.id)) collapsed.delete(folder.id);
+                        else collapsed.add(folder.id);
+                        render();
+                    });
+
+                    // Nom du dossier (cliquable pour le sélectionner)
+                    const name = document.createElement("button");
+                    name.type = "button";
+                    name.className = "folder-name" + (folder.id === selectedId ? " selected" : "");
+                    name.textContent = (children.length ? "📂 " : "📁 ") + folder.name;
+                    name.addEventListener("click", () => {
+                        selectedId = selectedId === folder.id ? null : folder.id;
+                        render();
+                    });
+
+                    // Suppression en deux clics (pas de confirm())
+                    const del = document.createElement("button");
+                    del.type = "button";
+                    del.className = "folder-delete";
+                    del.textContent = "×";
+                    del.setAttribute("aria-label", "Supprimer le dossier " + folder.name);
+                    let timer;
+                    del.addEventListener("click", () => {
+                        if (del.classList.contains("confirm")) {
+                            deleteFolder(folder.id);
+                        } else {
+                            del.classList.add("confirm");
+                            del.textContent = "Supprimer ?";
+                            timer = setTimeout(() => {
+                                del.classList.remove("confirm");
+                                del.textContent = "×";
+                            }, 3000);
+                        }
+                    });
+
+                    row.append(toggle, name, del);
+                    li.appendChild(row);
+
+                    if (children.length && !isCollapsed) {
+                        li.appendChild(buildList(folder.id));
+                    }
+
+                    ul.appendChild(li);
+                });
+
+                return ul;
+            }
+
+            function render() {
+                tree.innerHTML = "";
+
+                const roots = buildList(null);
+                while (roots.firstChild) tree.appendChild(roots.firstChild);
+
+                emptyMsg.hidden = folders.length > 0;
+                subfolderBtn.disabled = folders.length === 0;
+            }
+
+            /* ---------- Liste déroulante « dossier parent » ---------- */
+            function fillParentSelect() {
+                parentSelect.innerHTML = "";
+
+                const addOptions = (parentId, depth) => {
+                    childrenOf(parentId).forEach(folder => {
+                        const option = document.createElement("option");
+                        option.value = folder.id;
+                        option.textContent = "— ".repeat(depth) + folder.name;
+                        parentSelect.appendChild(option);
+                        addOptions(folder.id, depth + 1);
+                    });
+                };
+                addOptions(null, 0);
+
+                if (selectedId && folders.some(f => f.id === selectedId)) {
+                    parentSelect.value = selectedId;
+                }
+            }
+
+            /* ---------- Actions ---------- */
+            function deleteFolder(id) {
+                // Supprime le dossier et tous ses sous-dossiers
+                const toRemove = new Set([id]);
+                let changed = true;
+                while (changed) {
+                    changed = false;
+                    folders.forEach(f => {
+                        if (f.parentId && toRemove.has(f.parentId) && !toRemove.has(f.id)) {
+                            toRemove.add(f.id);
+                            changed = true;
+                        }
+                    });
+                }
+                folders = folders.filter(f => !toRemove.has(f.id));
+                if (toRemove.has(selectedId)) selectedId = null;
+                save();
+                render();
+            }
+
+            function openForm(newMode) {
+                mode = newMode;
+                closeMenu();
+
+                const isSub = mode === "subfolder";
+                nameInput.placeholder = isSub ? "Nom du sous-dossier" : "Nom du dossier";
+                parentSelect.hidden = !isSub;
+                if (isSub) fillParentSelect();
+
+                form.hidden = false;
+                nameInput.value = "";
+                nameInput.focus();
+            }
+
+            function closeForm() {
+                form.hidden = true;
+                nameInput.value = "";
+            }
+
+            function closeMenu() {
+                menu.hidden = true;
+                plusBtn.setAttribute("aria-expanded", "false");
+            }
+
+            /* ---------- Événements ---------- */
+            plusBtn.addEventListener("click", (event) => {
+                event.stopPropagation();
+                const open = menu.hidden;
+                menu.hidden = !open;
+                plusBtn.setAttribute("aria-expanded", String(open));
+            });
+
+            menu.addEventListener("click", (event) => {
+                const button = event.target.closest("button[data-action]");
+                if (!button || button.disabled) return;
+                openForm(button.dataset.action);
+            });
+
+            document.addEventListener("click", (event) => {
+                if (!menu.hidden && !menu.contains(event.target)) closeMenu();
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") {
+                    closeMenu();
+                    closeForm();
+                }
+            });
+
+            cancelBtn.addEventListener("click", closeForm);
+
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+
+                const name = nameInput.value.trim();
+                if (!name) return;
+
+                const parentId = mode === "subfolder" ? parentSelect.value || null : null;
+
+                folders.push({ id: newId(), name: name, parentId: parentId });
+
+                if (parentId) collapsed.delete(parentId);
+
+                save();
+                render();
+                closeForm();
+            });
+
+            // Affichage initial
+            render();
         })();
     </script>
 
