@@ -22,14 +22,8 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="cours.css">
 
-    <!-- Styles : matières, thèmes et fenêtres de création (tu peux les déplacer dans cours.css) -->
+    <!-- Styles : matières, thèmes et fenêtres de création (aux couleurs de cours.css ; tu peux les déplacer dans cours.css) -->
     <style>
-        :root {
-            --nr-accent: #2ee66b;
-            --nr-mint: #b8f2d6;
-            --nr-yellow: #f5e642;
-        }
-
         .catalog-tools {
             display: flex;
             align-items: center;
@@ -42,32 +36,37 @@
             display: inline-flex;
             align-items: center;
             gap: 12px;
-            padding: 8px 22px 8px 8px;
-            border: 1px solid var(--nr-accent);
-            border-radius: 999px;
-            background: transparent;
-            color: inherit;
-            font: 600 0.8rem/1 "Poppins", sans-serif;
-            letter-spacing: 0.08em;
+            padding: 7px 20px 7px 7px;
+            border: 1px solid #dce6f3;
+            border-radius: 30px;
+            background: white;
+            color: #0b2d57;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
             cursor: pointer;
-            transition: background 0.25s;
+            box-shadow: 0 5px 18px rgba(10, 40, 80, 0.04);
+            transition: 0.3s;
         }
 
         .add-course-btn .plus {
             display: grid;
             place-items: center;
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            background: var(--nr-accent);
-            color: #0a0a0a;
-            font-size: 1.5rem;
+            background: #1682dc;
+            color: white;
+            font-size: 22px;
+            font-weight: 500;
             line-height: 1;
-            transition: transform 0.3s;
+            transition: 0.3s;
         }
 
         .add-course-btn:hover {
-            background: rgba(46, 230, 107, 0.12);
+            border-color: #1682dc;
+            color: #1682dc;
         }
 
         .add-course-btn:hover .plus {
@@ -79,12 +78,14 @@
             padding: 0;
             border: none;
             background: none;
-            color: var(--nr-yellow);
-            font: 500 0.75rem "Poppins", sans-serif;
-            letter-spacing: 0.04em;
+            color: #d64545;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
             text-decoration: underline;
             cursor: pointer;
-            opacity: 0.8;
+            opacity: 0.75;
+            transition: 0.3s;
         }
 
         .danger-link:hover {
@@ -96,15 +97,17 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 28px;
-            color: var(--nr-mint);
-            font: 600 0.75rem "Poppins", sans-serif;
-            letter-spacing: 0.14em;
+            margin-bottom: 30px;
+            color: #1682dc;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
             text-decoration: none;
+            transition: 0.3s;
         }
 
         .subject-back:hover {
-            color: var(--nr-accent);
+            color: #07152d;
         }
 
         /* Fenêtres de création */
@@ -116,7 +119,7 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(7, 21, 45, 0.55);
             backdrop-filter: blur(4px);
         }
 
@@ -126,52 +129,55 @@
 
         .nr-modal {
             width: 100%;
-            max-width: 480px;
+            max-width: 470px;
             max-height: 92vh;
             overflow-y: auto;
-            padding: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 20px;
-            background: #111;
-            color: #fff;
-            font-family: "Poppins", sans-serif;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            padding: 32px;
+            border: 1px solid #e3ebf5;
+            border-radius: 13px;
+            background: white;
+            color: #07152d;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 25px 70px rgba(10, 40, 80, 0.25);
         }
 
         .nr-modal h3 {
             margin: 0 0 6px;
-            font-size: 1.4rem;
+            font-size: 21px;
+            font-weight: 800;
         }
 
         .nr-hint {
-            margin: 0 0 22px;
-            font-size: 0.85rem;
-            opacity: 0.6;
+            margin: 0 0 24px;
+            color: #65748b;
+            font-size: 12px;
+            line-height: 1.7;
         }
 
         .nr-field {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 7px;
             margin-bottom: 16px;
         }
 
         .nr-field label {
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            color: var(--nr-mint);
+            color: #1682dc;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 1.7px;
         }
 
         .nr-field input,
         .nr-field textarea {
             padding: 12px 14px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 10px;
-            background: #0a0a0a;
-            color: #fff;
-            font: inherit;
-            font-size: 0.9rem;
+            border: 1px solid #dce6f3;
+            border-radius: 9px;
+            background: #f8fbff;
+            color: #07152d;
+            font-family: inherit;
+            font-size: 13px;
+            transition: 0.3s;
         }
 
         .nr-field textarea {
@@ -182,13 +188,15 @@
         .nr-field input:focus,
         .nr-field textarea:focus {
             outline: none;
-            border-color: var(--nr-accent);
+            border-color: #1682dc;
+            box-shadow: 0 0 0 3px rgba(22, 130, 220, 0.1);
         }
 
         .nr-error {
             margin: 0 0 12px;
-            font-size: 0.8rem;
-            color: var(--nr-yellow);
+            color: #d64545;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .nr-actions {
@@ -199,23 +207,36 @@
         }
 
         .nr-btn {
-            padding: 12px 22px;
-            border-radius: 999px;
-            font: 600 0.8rem "Poppins", sans-serif;
-            letter-spacing: 0.06em;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         .nr-btn-ghost {
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background: transparent;
-            color: #fff;
+            border: 1px solid #dce6f3;
+            background: white;
+            color: #65748b;
+        }
+
+        .nr-btn-ghost:hover {
+            border-color: #1682dc;
+            color: #1682dc;
         }
 
         .nr-btn-primary {
-            border: 1px solid var(--nr-accent);
-            background: var(--nr-accent);
-            color: #0a0a0a;
+            border: 1px solid #0b2d57;
+            background: #0b2d57;
+            color: white;
+        }
+
+        .nr-btn-primary:hover {
+            border-color: #1682dc;
+            background: #1682dc;
         }
 
         .catalog-card.is-new {
@@ -223,8 +244,8 @@
         }
 
         @keyframes nrFlash {
-            0%, 40% { box-shadow: 0 0 0 2px var(--nr-accent); }
-            100% { box-shadow: 0 0 0 0 transparent; }
+            0%, 40% { box-shadow: 0 0 0 2px #1682dc; }
+            100% { box-shadow: 0 8px 25px rgba(10, 40, 80, 0.045); }
         }
     </style>
 
