@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="cours.css">
 
-    <!-- Styles : création de cours et de thèmes (tu peux les déplacer dans cours.css) -->
+    <!-- Styles : matières, thèmes et fenêtres de création (tu peux les déplacer dans cours.css) -->
     <style>
         :root {
             --nr-accent: #2ee66b;
@@ -30,14 +30,14 @@
             --nr-yellow: #f5e642;
         }
 
-        /* Bouton « + Nouveau cours » */
         .catalog-tools {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 18px;
             flex-wrap: wrap;
         }
 
+        /* Bouton rond « + » */
         .add-course-btn {
             display: inline-flex;
             align-items: center;
@@ -50,7 +50,7 @@
             font: 600 0.8rem/1 "Poppins", sans-serif;
             letter-spacing: 0.08em;
             cursor: pointer;
-            transition: background 0.25s, color 0.25s;
+            transition: background 0.25s;
         }
 
         .add-course-btn .plus {
@@ -74,112 +74,37 @@
             transform: rotate(90deg);
         }
 
-        /* Thèmes à l'intérieur d'une carte */
-        .theme-box {
-            margin: 16px 0 18px;
-            padding-top: 14px;
-            border-top: 1px dashed rgba(255, 255, 255, 0.2);
-        }
-
-        .theme-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            color: var(--nr-mint);
-        }
-
-        .theme-actions {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .theme-add {
-            display: grid;
-            place-items: center;
-            width: 28px;
-            height: 28px;
-            padding: 0;
-            border: 1px solid var(--nr-accent);
-            border-radius: 50%;
-            background: transparent;
-            color: var(--nr-accent);
-            font-size: 1.15rem;
-            line-height: 1;
-            cursor: pointer;
-            transition: background 0.2s, color 0.2s, transform 0.25s;
-        }
-
-        .theme-add:hover {
-            background: var(--nr-accent);
-            color: #0a0a0a;
-            transform: rotate(90deg);
-        }
-
-        .course-del {
+        /* Lien « Supprimer » */
+        .danger-link {
             padding: 0;
             border: none;
             background: none;
             color: var(--nr-yellow);
-            font: 500 0.7rem "Poppins", sans-serif;
+            font: 500 0.75rem "Poppins", sans-serif;
             letter-spacing: 0.04em;
             text-decoration: underline;
             cursor: pointer;
             opacity: 0.8;
         }
 
-        .course-del:hover {
+        .danger-link:hover {
             opacity: 1;
         }
 
-        .theme-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 12px 0 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .theme-list:empty::before {
-            content: "Aucun thème pour l'instant";
-            font-size: 0.78rem;
-            opacity: 0.5;
-        }
-
-        .theme-list li {
+        /* Page d'une matière */
+        .subject-back {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 5px 6px 5px 12px;
-            border: 1px solid rgba(184, 242, 214, 0.35);
-            border-radius: 999px;
-            background: rgba(184, 242, 214, 0.1);
-            font-size: 0.78rem;
+            gap: 8px;
+            margin-bottom: 28px;
+            color: var(--nr-mint);
+            font: 600 0.75rem "Poppins", sans-serif;
+            letter-spacing: 0.14em;
+            text-decoration: none;
         }
 
-        .theme-del {
-            display: grid;
-            place-items: center;
-            width: 18px;
-            height: 18px;
-            padding: 0;
-            border: none;
-            border-radius: 50%;
-            background: transparent;
-            color: inherit;
-            font-size: 0.95rem;
-            line-height: 1;
-            cursor: pointer;
-            opacity: 0.6;
-        }
-
-        .theme-del:hover {
-            background: rgba(255, 255, 255, 0.15);
-            opacity: 1;
+        .subject-back:hover {
+            color: var(--nr-accent);
         }
 
         /* Fenêtres de création */
@@ -239,7 +164,6 @@
         }
 
         .nr-field input,
-        .nr-field select,
         .nr-field textarea {
             padding: 12px 14px;
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -256,16 +180,9 @@
         }
 
         .nr-field input:focus,
-        .nr-field select:focus,
         .nr-field textarea:focus {
             outline: none;
             border-color: var(--nr-accent);
-        }
-
-        .nr-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
         }
 
         .nr-error {
@@ -309,182 +226,8 @@
             0%, 40% { box-shadow: 0 0 0 2px var(--nr-accent); }
             100% { box-shadow: 0 0 0 0 transparent; }
         }
-
-        @media (max-width: 520px) {
-            .nr-row { grid-template-columns: 1fr; }
-        }
     </style>
 
-
-    <!-- Styles du bloc « Mes dossiers » (adapte les couleurs à ta palette) -->
-    <style>
-        .folders {
-            --folder-accent: #7cffb2;
-            margin: 0 0 32px;
-            padding: 20px 24px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 16px;
-        }
-
-        .folders [hidden] { display: none !important; }
-
-        .folders-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .folders-header h3 {
-            margin: 0;
-            font-size: 1rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .folders-add { position: relative; }
-
-        .folders-plus {
-            width: 40px;
-            height: 40px;
-            border: 0;
-            border-radius: 50%;
-            background: var(--folder-accent);
-            color: #0a0a0a;
-            font-size: 1.6rem;
-            font-weight: 600;
-            line-height: 1;
-            cursor: pointer;
-            transition: transform 0.2s ease;
-        }
-
-        .folders-plus:hover { transform: rotate(90deg) scale(1.05); }
-
-        .folders-menu {
-            position: absolute;
-            right: 0;
-            top: 48px;
-            z-index: 20;
-            display: flex;
-            flex-direction: column;
-            min-width: 210px;
-            padding: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 12px;
-            background: #111;
-        }
-
-        .folders-menu button {
-            padding: 10px 14px;
-            border: 0;
-            border-radius: 8px;
-            background: transparent;
-            color: inherit;
-            font: inherit;
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .folders-menu button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
-        .folders-menu button:disabled { opacity: 0.4; cursor: not-allowed; }
-
-        .folders-form {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 16px;
-        }
-
-        .folders-form input,
-        .folders-form select {
-            flex: 1 1 180px;
-            padding: 10px 14px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 10px;
-            background: transparent;
-            color: inherit;
-            font: inherit;
-        }
-
-        .folders-form select option { color: #111; }
-
-        .folders-form button {
-            padding: 10px 18px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 10px;
-            background: transparent;
-            color: inherit;
-            font: inherit;
-            cursor: pointer;
-        }
-
-        .folders-form button[type="submit"] {
-            border-color: var(--folder-accent);
-            background: var(--folder-accent);
-            color: #0a0a0a;
-            font-weight: 600;
-        }
-
-        .folder-tree,
-        .folder-tree ul {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .folder-tree { margin-top: 16px; }
-        .folder-tree ul { margin-left: 22px; border-left: 1px dashed rgba(255, 255, 255, 0.2); padding-left: 10px; }
-
-        .folder-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 0;
-        }
-
-        .folder-toggle,
-        .folder-delete {
-            width: 26px;
-            height: 26px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
-            color: inherit;
-            font: inherit;
-            cursor: pointer;
-            opacity: 0.7;
-        }
-
-        .folder-toggle:hover,
-        .folder-delete:hover { opacity: 1; background: rgba(255, 255, 255, 0.1); }
-        .folder-toggle[disabled] { visibility: hidden; }
-
-        .folder-name {
-            flex: 1;
-            padding: 6px 10px;
-            border: 1px solid transparent;
-            border-radius: 8px;
-            background: transparent;
-            color: inherit;
-            font: inherit;
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .folder-name:hover { background: rgba(255, 255, 255, 0.08); }
-        .folder-name.selected { border-color: var(--folder-accent); color: var(--folder-accent); }
-
-        .folder-delete.confirm {
-            width: auto;
-            padding: 0 8px;
-            background: #ff5c5c;
-            color: #0a0a0a;
-            opacity: 1;
-            font-size: 0.8rem;
-        }
-
-        .folders-empty { margin: 16px 0 0; opacity: 0.6; }
-    </style>
 
 </head>
 
@@ -570,13 +313,13 @@
     <main class="catalog-page">
 
         <!-- INTRODUCTION -->
-        <section class="catalog-hero">
+        <section class="catalog-hero" id="catalogHero">
 
             <div class="catalog-intro">
                 <p class="catalog-eyebrow">ESPACE APPRENTISSAGE</p>
 
                 <h1>
-                    Explore tes <span>cours.</span>
+                    Explore tes <span>matières.</span>
                 </h1>
 
                 <p class="catalog-description">
@@ -597,22 +340,22 @@
 
 
         <!-- BIBLIOTHÈQUE DE COURS -->
-        <section class="catalog-content">
+        <section class="catalog-content" id="catalogLibrary">
 
             <!-- TITRE ET RECHERCHE -->
             <div class="catalog-heading">
 
                 <div>
                     <p class="catalog-eyebrow">TA BIBLIOTHÈQUE</p>
-                    <h2>Tous les <span>cours</span></h2>
+                    <h2>Toutes les <span>matières</span></h2>
                     <p class="catalog-subtitle">
                         Choisis une matière pour commencer tes révisions.
                     </p>
                 </div>
 
                 <div class="catalog-tools">
-                    <button type="button" class="add-course-btn" id="openCourseModal" aria-label="Créer un cours">
-                        <span class="plus">+</span> NOUVEAU COURS
+                    <button type="button" class="add-course-btn" id="openCourseModal" aria-label="Créer une matière">
+                        <span class="plus">+</span> NOUVELLE MATIÈRE
                     </button>
 
                 <div class="catalog-search">
@@ -620,8 +363,8 @@
                     <input
                         type="search"
                         id="courseSearch"
-                        placeholder="Rechercher un cours..."
-                        aria-label="Rechercher un cours"
+                        placeholder="Rechercher une matière..."
+                        aria-label="Rechercher une matière"
                     >
                 </div>
                 </div>
@@ -633,62 +376,28 @@
             <div class="catalog-filters">
 
                 <button class="filter-btn active" data-filter="all">
-                    Tous les cours
+                    Toutes les matières
                 </button>
 
-                <button class="filter-btn" data-filter="systemes">
-                    Systèmes
+                <button class="filter-btn" data-filter="sisr">
+                    SISR
                 </button>
 
-                <button class="filter-btn" data-filter="reseaux">
-                    Réseaux
+                <button class="filter-btn" data-filter="cejm">
+                    CEJM
                 </button>
 
-                <button class="filter-btn" data-filter="securite">
-                    Sécurité
+                <button class="filter-btn" data-filter="cge">
+                    CGE
                 </button>
 
-                <button class="filter-btn" data-filter="virtualisation">
-                    Virtualisation
+                <button class="filter-btn" data-filter="anglais">
+                    Anglais
                 </button>
 
-                <button class="filter-btn" data-filter="supervision">
-                    Supervision
+                <button class="filter-btn" data-filter="maths">
+                    Maths
                 </button>
-
-            </div>
-
-
-            <!-- MES DOSSIERS -->
-            <div class="folders" id="folders">
-
-                <div class="folders-header">
-                    <h3>Mes dossiers</h3>
-
-                    <div class="folders-add">
-                        <button type="button" class="folders-plus" id="foldersPlus"
-                            aria-label="Ajouter un dossier" aria-expanded="false">+</button>
-
-                        <div class="folders-menu" id="foldersMenu" hidden>
-                            <button type="button" data-action="folder">📁 Nouveau dossier</button>
-                            <button type="button" data-action="subfolder" id="subfolderBtn">↳ Nouveau sous-dossier</button>
-                        </div>
-                    </div>
-                </div>
-
-                <form class="folders-form" id="foldersForm" hidden>
-                    <input type="text" id="folderName" placeholder="Nom du dossier" maxlength="40"
-                        aria-label="Nom du dossier" required>
-                    <select id="folderParent" aria-label="Dossier parent" hidden></select>
-                    <button type="submit">Créer</button>
-                    <button type="button" id="folderCancel">Annuler</button>
-                </form>
-
-                <ul class="folder-tree" id="folderTree"></ul>
-
-                <p class="folders-empty" id="foldersEmpty">
-                    Aucun dossier pour l'instant. Clique sur + pour en créer un.
-                </p>
 
             </div>
 
@@ -696,36 +405,36 @@
             <!-- NOMBRE DE RÉSULTATS -->
             <div class="catalog-results">
                 <p>
-                    <span id="courseCount">6</span>
-                    <span id="courseLabel">cours disponibles</span>
+                    <span id="courseCount">5</span>
+                    <span id="courseLabel">matières disponibles</span>
                 </p>
                 <span class="catalog-results-line"></span>
             </div>
 
 
-            <!-- GRILLE DES COURS -->
+            <!-- GRILLE DES MATIÈRES -->
             <div class="catalog-grid" id="courseGrid">
 
-                <!-- COURS 1 -->
-                <article class="catalog-card" data-category="systemes">
+                <!-- MATIÈRE 1 : SISR (contient les anciens cours en thèmes) -->
+                <article class="catalog-card" data-category="sisr" data-id="sisr">
 
                     <div class="catalog-card-top">
                         <div class="catalog-icon">⌘</div>
                         <span class="catalog-number">01</span>
                     </div>
 
-                    <span class="catalog-tag">SYSTÈMES</span>
+                    <span class="catalog-tag">SISR</span>
 
-                    <h3>Administration Linux</h3>
+                    <h3>Solutions d'infrastructure, systèmes et réseaux</h3>
 
                     <p>
-                        Découvre les commandes essentielles, la gestion des
-                        utilisateurs, des permissions et des services Linux.
+                        La matière de spécialité : systèmes, réseaux, sécurité,
+                        virtualisation et supervision.
                     </p>
 
                     <div class="catalog-card-footer">
-                        <span>Débutant</span>
-                        <a href="#" class="catalog-link">
+                        <span class="catalog-level">6 thèmes</span>
+                        <a href="#matiere-sisr" class="catalog-link">
                             Consulter <span>→</span>
                         </a>
                     </div>
@@ -733,26 +442,26 @@
                 </article>
 
 
-                <!-- COURS 2 -->
-                <article class="catalog-card" data-category="reseaux">
+                <!-- MATIÈRE 2 : CEJM -->
+                <article class="catalog-card" data-category="cejm" data-id="cejm">
 
                     <div class="catalog-card-top">
                         <div class="catalog-icon">⌁</div>
                         <span class="catalog-number">02</span>
                     </div>
 
-                    <span class="catalog-tag">RÉSEAUX</span>
+                    <span class="catalog-tag">CEJM</span>
 
-                    <h3>Adressage IPv4</h3>
+                    <h3>Culture économique, juridique et managériale</h3>
 
                     <p>
-                        Comprends les adresses IP, les masques de sous-réseau,
-                        le découpage réseau et les calculs CIDR.
+                        Droit, économie et organisation des entreprises
+                        pour comprendre le cadre professionnel.
                     </p>
 
                     <div class="catalog-card-footer">
-                        <span>Débutant</span>
-                        <a href="#" class="catalog-link">
+                        <span class="catalog-level">0 thème</span>
+                        <a href="#matiere-cejm" class="catalog-link">
                             Consulter <span>→</span>
                         </a>
                     </div>
@@ -760,26 +469,26 @@
                 </article>
 
 
-                <!-- COURS 3 -->
-                <article class="catalog-card" data-category="securite">
+                <!-- MATIÈRE 3 : CGE -->
+                <article class="catalog-card" data-category="cge" data-id="cge">
 
                     <div class="catalog-card-top">
                         <div class="catalog-icon">◇</div>
                         <span class="catalog-number">03</span>
                     </div>
 
-                    <span class="catalog-tag">SÉCURITÉ</span>
+                    <span class="catalog-tag">CGE</span>
 
-                    <h3>Cybersécurité</h3>
+                    <h3>Culture générale et expression</h3>
 
                     <p>
-                        Étudie les principales menaces informatiques,
-                        les vulnérabilités et les mécanismes de protection.
+                        Synthèse de documents, expression écrite
+                        et orale, argumentation.
                     </p>
 
                     <div class="catalog-card-footer">
-                        <span>Intermédiaire</span>
-                        <a href="#" class="catalog-link">
+                        <span class="catalog-level">0 thème</span>
+                        <a href="#matiere-cge" class="catalog-link">
                             Consulter <span>→</span>
                         </a>
                     </div>
@@ -787,26 +496,26 @@
                 </article>
 
 
-                <!-- COURS 4 -->
-                <article class="catalog-card" data-category="systemes">
+                <!-- MATIÈRE 4 : ANGLAIS -->
+                <article class="catalog-card" data-category="anglais" data-id="anglais">
 
                     <div class="catalog-card-top">
                         <div class="catalog-icon">▣</div>
                         <span class="catalog-number">04</span>
                     </div>
 
-                    <span class="catalog-tag">SYSTÈMES</span>
+                    <span class="catalog-tag">ANGLAIS</span>
 
-                    <h3>Active Directory</h3>
+                    <h3>Anglais</h3>
 
                     <p>
-                        Apprends à gérer un domaine Windows, les utilisateurs,
-                        les groupes et les stratégies de groupe.
+                        Compréhension, expression et vocabulaire
+                        technique du monde informatique.
                     </p>
 
                     <div class="catalog-card-footer">
-                        <span>Intermédiaire</span>
-                        <a href="#" class="catalog-link">
+                        <span class="catalog-level">0 thème</span>
+                        <a href="#matiere-anglais" class="catalog-link">
                             Consulter <span>→</span>
                         </a>
                     </div>
@@ -814,53 +523,26 @@
                 </article>
 
 
-                <!-- COURS 5 -->
-                <article class="catalog-card" data-category="virtualisation">
+                <!-- MATIÈRE 5 : MATHS -->
+                <article class="catalog-card" data-category="maths" data-id="maths">
 
                     <div class="catalog-card-top">
                         <div class="catalog-icon">▱</div>
                         <span class="catalog-number">05</span>
                     </div>
 
-                    <span class="catalog-tag">VIRTUALISATION</span>
+                    <span class="catalog-tag">MATHS</span>
 
-                    <h3>Virtualisation</h3>
+                    <h3>Mathématiques pour l'informatique</h3>
 
                     <p>
-                        Découvre les machines virtuelles, les hyperviseurs
-                        et les environnements virtualisés.
+                        Logique, algèbre, probabilités et statistiques
+                        appliquées à l'informatique.
                     </p>
 
                     <div class="catalog-card-footer">
-                        <span>Intermédiaire</span>
-                        <a href="#" class="catalog-link">
-                            Consulter <span>→</span>
-                        </a>
-                    </div>
-
-                </article>
-
-
-                <!-- COURS 6 -->
-                <article class="catalog-card" data-category="supervision">
-
-                    <div class="catalog-card-top">
-                        <div class="catalog-icon">◉</div>
-                        <span class="catalog-number">06</span>
-                    </div>
-
-                    <span class="catalog-tag">SUPERVISION</span>
-
-                    <h3>Supervision réseau</h3>
-
-                    <p>
-                        Apprends à surveiller les équipements, analyser
-                        les performances et détecter les incidents.
-                    </p>
-
-                    <div class="catalog-card-footer">
-                        <span>Avancé</span>
-                        <a href="#" class="catalog-link">
+                        <span class="catalog-level">0 thème</span>
+                        <a href="#matiere-maths" class="catalog-link">
                             Consulter <span>→</span>
                         </a>
                     </div>
@@ -872,7 +554,51 @@
 
             <!-- MESSAGE SI AUCUN RÉSULTAT -->
             <p class="catalog-empty" id="noCourse" hidden>
-                Aucun cours ne correspond à ta recherche.
+                Aucune matière ne correspond à ta recherche.
+            </p>
+
+        </section>
+
+
+        <!-- ============================================= -->
+        <!--        PAGE D'UNE MATIÈRE (liste des thèmes)   -->
+        <!-- ============================================= -->
+
+        <section class="catalog-content" id="subjectView" style="display:none" hidden>
+
+            <a href="#matieres" class="subject-back" id="subjectBack">← TOUTES LES MATIÈRES</a>
+
+            <div class="catalog-heading">
+
+                <div>
+                    <p class="catalog-eyebrow" id="subjectTag"></p>
+                    <h2 id="subjectTitle"></h2>
+                    <p class="catalog-subtitle" id="subjectDesc"></p>
+                </div>
+
+                <div class="catalog-tools">
+                    <button type="button" class="add-course-btn" id="openThemeModal" aria-label="Créer un thème">
+                        <span class="plus">+</span> NOUVEAU THÈME
+                    </button>
+                    <button type="button" class="danger-link" id="subjectDelete" hidden style="display:none">
+                        Supprimer la matière
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="catalog-results">
+                <p>
+                    <span id="themeCount">0</span>
+                    <span id="themeLabel">thème</span>
+                </p>
+                <span class="catalog-results-line"></span>
+            </div>
+
+            <div class="catalog-grid" id="themeGrid"></div>
+
+            <p class="catalog-empty" id="themeEmpty" hidden>
+                Aucun thème pour l'instant. Clique sur + pour en créer un.
             </p>
 
         </section>
@@ -880,56 +606,35 @@
     </main>
 
 
+
     <!-- ================================================= -->
     <!--                 SCRIPT RECHERCHE / FILTRES        -->
     <!-- ================================================= -->
 
     <!-- ================================================= -->
-    <!--        FENÊTRES : CRÉER UN COURS / UN THÈME       -->
+    <!--      FENÊTRES : CRÉER UNE MATIÈRE / UN THÈME      -->
     <!-- ================================================= -->
 
     <div class="nr-overlay" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
         <form class="nr-modal" id="courseForm" novalidate>
-            <h3 id="courseModalTitle">Nouveau cours</h3>
-            <p class="nr-hint">Ajoute un cours à ta bibliothèque. Tu pourras ensuite y ajouter des thèmes.</p>
+            <h3 id="courseModalTitle">Nouvelle matière</h3>
+            <p class="nr-hint">Ajoute une matière à ta bibliothèque. Tu pourras ensuite y créer des thèmes.</p>
 
             <div class="nr-field">
-                <label for="courseTitle">TITRE</label>
-                <input type="text" id="courseTitle" maxlength="60" placeholder="Ex : DHCP et DNS" autocomplete="off">
-            </div>
-
-            <div class="nr-row">
-                <div class="nr-field">
-                    <label for="courseCategory">CATÉGORIE</label>
-                    <select id="courseCategory">
-                        <option value="systemes">Systèmes</option>
-                        <option value="reseaux">Réseaux</option>
-                        <option value="securite">Sécurité</option>
-                        <option value="virtualisation">Virtualisation</option>
-                        <option value="supervision">Supervision</option>
-                    </select>
-                </div>
-
-                <div class="nr-field">
-                    <label for="courseLevel">NIVEAU</label>
-                    <select id="courseLevel">
-                        <option>Débutant</option>
-                        <option>Intermédiaire</option>
-                        <option>Avancé</option>
-                    </select>
-                </div>
+                <label for="courseTitle">NOM DE LA MATIÈRE</label>
+                <input type="text" id="courseTitle" maxlength="60" placeholder="Ex : Histoire-géographie" autocomplete="off">
             </div>
 
             <div class="nr-field">
                 <label for="courseDesc">DESCRIPTION (FACULTATIF)</label>
-                <textarea id="courseDesc" maxlength="200" placeholder="De quoi parle ce cours ?"></textarea>
+                <textarea id="courseDesc" maxlength="200" placeholder="De quoi parle cette matière ?"></textarea>
             </div>
 
             <p class="nr-error" id="courseError" hidden></p>
 
             <div class="nr-actions">
                 <button type="button" class="nr-btn nr-btn-ghost" data-close>ANNULER</button>
-                <button type="submit" class="nr-btn nr-btn-primary">CRÉER LE COURS</button>
+                <button type="submit" class="nr-btn nr-btn-primary">CRÉER LA MATIÈRE</button>
             </div>
         </form>
     </div>
@@ -941,7 +646,12 @@
 
             <div class="nr-field">
                 <label for="themeName">NOM DU THÈME</label>
-                <input type="text" id="themeName" maxlength="50" placeholder="Ex : Les permissions" autocomplete="off">
+                <input type="text" id="themeName" maxlength="60" placeholder="Ex : Les permissions" autocomplete="off">
+            </div>
+
+            <div class="nr-field">
+                <label for="themeDesc">DESCRIPTION (FACULTATIF)</label>
+                <textarea id="themeDesc" maxlength="200" placeholder="Ce que contient ce thème"></textarea>
             </div>
 
             <p class="nr-error" id="themeError" hidden></p>
@@ -955,26 +665,44 @@
 
     <script>
         (function () {
-            const STORAGE_KEY = "netrevision_cours_v1";
-
-            const CATEGORIES = {
-                systemes: "SYSTÈMES",
-                reseaux: "RÉSEAUX",
-                securite: "SÉCURITÉ",
-                virtualisation: "VIRTUALISATION",
-                supervision: "SUPERVISION"
-            };
-
+            const STORAGE_KEY = "netrevision_matieres_v2";
             const ICONS = ["◈", "✦", "⬢", "◐", "⬡", "✧"];
 
+            // Thèmes déjà présents dans la matière SISR (anciens « cours »)
+            const DEFAULT_THEMES = {
+                sisr: [
+                    { id: "sisr-1", name: "Administration Linux", description: "Commandes essentielles, utilisateurs, permissions et services Linux." },
+                    { id: "sisr-2", name: "Adressage IPv4", description: "Adresses IP, masques de sous-réseau, découpage réseau et calculs CIDR." },
+                    { id: "sisr-3", name: "Cybersécurité", description: "Menaces informatiques, vulnérabilités et mécanismes de protection." },
+                    { id: "sisr-4", name: "Active Directory", description: "Domaine Windows, utilisateurs, groupes et stratégies de groupe." },
+                    { id: "sisr-5", name: "Virtualisation", description: "Machines virtuelles, hyperviseurs et environnements virtualisés." },
+                    { id: "sisr-6", name: "Supervision réseau", description: "Surveillance des équipements, performances et détection des incidents." }
+                ]
+            };
+
+            const mainEl = document.querySelector(".catalog-page");
+            const hero = document.getElementById("catalogHero");
+            const library = document.getElementById("catalogLibrary");
+            const subjectView = document.getElementById("subjectView");
             const grid = document.getElementById("courseGrid");
+            const filtersBox = document.querySelector(".catalog-filters");
             const searchInput = document.getElementById("courseSearch");
-            const filterButtons = document.querySelectorAll(".filter-btn");
             const courseCount = document.getElementById("courseCount");
             const courseLabel = document.getElementById("courseLabel");
             const noCourse = document.getElementById("noCourse");
 
+            const subjectTag = document.getElementById("subjectTag");
+            const subjectTitle = document.getElementById("subjectTitle");
+            const subjectDesc = document.getElementById("subjectDesc");
+            const subjectDelete = document.getElementById("subjectDelete");
+            const subjectBack = document.getElementById("subjectBack");
+            const themeGrid = document.getElementById("themeGrid");
+            const themeEmpty = document.getElementById("themeEmpty");
+            const themeCount = document.getElementById("themeCount");
+            const themeLabel = document.getElementById("themeLabel");
+
             const openCourseBtn = document.getElementById("openCourseModal");
+            const openThemeBtn = document.getElementById("openThemeModal");
             const courseModal = document.getElementById("courseModal");
             const courseForm = document.getElementById("courseForm");
             const courseError = document.getElementById("courseError");
@@ -984,22 +712,32 @@
             const themeModalCourse = document.getElementById("themeModalCourse");
 
             let activeFilter = "all";
-            let themeTarget = null;
+            let currentSubject = null;
 
-            // ---------- Sauvegarde (navigateur) ----------
+            // ---------- Sauvegarde (dans le navigateur) ----------
             function loadState() {
                 const empty = { courses: [], themes: {} };
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (!raw) return empty;
                     const data = JSON.parse(raw);
-                    return {
-                        courses: Array.isArray(data.courses)
-                            ? data.courses.filter(c => c && typeof c.id === "string"
-                                && typeof c.title === "string" && CATEGORIES[c.category])
-                            : [],
-                        themes: data.themes && typeof data.themes === "object" ? data.themes : {}
-                    };
+
+                    const courses = Array.isArray(data.courses)
+                        ? data.courses.filter(c => c && typeof c.id === "string"
+                            && /^[\w-]+$/.test(c.id) && typeof c.title === "string")
+                        : [];
+
+                    const themes = {};
+                    if (data.themes && typeof data.themes === "object") {
+                        Object.keys(data.themes).forEach(key => {
+                            if (Array.isArray(data.themes[key])) {
+                                themes[key] = data.themes[key].filter(t =>
+                                    t && typeof t.id === "string" && typeof t.name === "string");
+                            }
+                        });
+                    }
+
+                    return { courses: courses, themes: themes };
                 } catch (e) {
                     return empty;
                 }
@@ -1019,13 +757,37 @@
 
             const pad2 = (n) => String(n).padStart(2, "0");
 
-            const uid = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+            const uid = () => "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
-            // ---------- Cartes ----------
+            function setShown(el, shown) {
+                el.hidden = !shown;
+                el.style.display = shown ? "" : "none";
+            }
+
+            function plural(n, word) {
+                return n + " " + word + (n > 1 ? "s" : "");
+            }
+
+            function getThemes(subjectId) {
+                if (Array.isArray(state.themes[subjectId])) return state.themes[subjectId];
+                return (DEFAULT_THEMES[subjectId] || []).map(t => Object.assign({}, t));
+            }
+
+            function setThemes(subjectId, list) {
+                state.themes[subjectId] = list;
+                saveState();
+            }
+
+            function findCard(id) {
+                return Array.from(grid.querySelectorAll(".catalog-card"))
+                    .find(card => card.dataset.id === id) || null;
+            }
+
+            // ---------- Cartes des matières ----------
             function buildCard(course) {
                 const card = document.createElement("article");
                 card.className = "catalog-card";
-                card.dataset.category = course.category;
+                card.dataset.category = course.id;
                 card.dataset.id = course.id;
                 card.dataset.custom = "true";
 
@@ -1034,84 +796,56 @@
                         '<div class="catalog-icon"></div>' +
                         '<span class="catalog-number"></span>' +
                     '</div>' +
-                    '<span class="catalog-tag"></span>' +
+                    '<span class="catalog-tag">MATIÈRE</span>' +
                     '<h3></h3>' +
                     '<p></p>' +
                     '<div class="catalog-card-footer">' +
                         '<span class="catalog-level"></span>' +
-                        '<a href="#" class="catalog-link">Consulter <span>→</span></a>' +
+                        '<a class="catalog-link">Consulter <span>→</span></a>' +
                     '</div>';
 
                 card.querySelector(".catalog-icon").textContent = course.icon || ICONS[0];
-                card.querySelector(".catalog-tag").textContent = CATEGORIES[course.category];
                 card.querySelector("h3").textContent = course.title;
                 card.querySelector("p").textContent =
-                    course.description || "Aucune description pour ce cours.";
-                card.querySelector(".catalog-level").textContent = course.level || "Débutant";
+                    course.description || "Aucune description pour cette matière.";
+                card.querySelector(".catalog-link").setAttribute("href", "#matiere-" + course.id);
 
                 return card;
             }
 
-            function addThemeBox(card) {
-                if (card.querySelector(".theme-box")) return;
-
-                const isCustom = card.dataset.custom === "true";
-                const box = document.createElement("div");
-                box.className = "theme-box";
-                box.innerHTML =
-                    '<div class="theme-head">' +
-                        '<span>THÈMES</span>' +
-                        '<span class="theme-actions">' +
-                            (isCustom ? '<button type="button" class="course-del">Supprimer</button>' : "") +
-                            '<button type="button" class="theme-add" aria-label="Ajouter un thème" title="Ajouter un thème">+</button>' +
-                        '</span>' +
-                    '</div>' +
-                    '<ul class="theme-list"></ul>';
-
-                card.insertBefore(box, card.querySelector(".catalog-card-footer"));
+            function updateThemeCount(card) {
+                const n = getThemes(card.dataset.id).length;
+                card.querySelector(".catalog-level").textContent = plural(n, "thème");
             }
 
-            function renderThemes(card) {
-                const list = card.querySelector(".theme-list");
-                list.textContent = "";
-
-                (state.themes[card.dataset.id] || []).forEach((name, index) => {
-                    const li = document.createElement("li");
-
-                    const label = document.createElement("span");
-                    label.textContent = name;
-
-                    const del = document.createElement("button");
-                    del.type = "button";
-                    del.className = "theme-del";
-                    del.dataset.index = index;
-                    del.setAttribute("aria-label", "Supprimer le thème " + name);
-                    del.textContent = "×";
-
-                    li.append(label, del);
-                    list.append(li);
-                });
+            function addFilterButton(course) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "filter-btn";
+                btn.dataset.filter = course.id;
+                btn.textContent = course.title;
+                filtersBox.append(btn);
             }
 
             function renumber() {
                 grid.querySelectorAll(".catalog-card").forEach((card, i) => {
-                    const number = card.querySelector(".catalog-number");
-                    if (number) number.textContent = pad2(i + 1);
+                    card.querySelector(".catalog-number").textContent = pad2(i + 1);
                 });
             }
 
             // ---------- Recherche + filtres ----------
             function filterCourses() {
-                const cards = grid.querySelectorAll(".catalog-card");
                 const searchText = normalize(searchInput.value.trim());
                 let visibleCount = 0;
 
-                cards.forEach(card => {
+                grid.querySelectorAll(".catalog-card").forEach(card => {
+                    const themeNames = getThemes(card.dataset.id).map(t => t.name).join(" ");
+
                     const searchable = normalize(
                         card.querySelector(".catalog-tag").textContent + " " +
                         card.querySelector("h3").textContent + " " +
                         card.querySelector("p").textContent + " " +
-                        card.querySelector(".theme-list").textContent
+                        themeNames
                     );
 
                     const matchesCategory =
@@ -1125,27 +859,127 @@
 
                 courseCount.textContent = visibleCount;
                 courseLabel.textContent =
-                    visibleCount > 1 ? "cours disponibles" : "cours disponible";
+                    visibleCount > 1 ? "matières disponibles" : "matière disponible";
 
-                noCourse.hidden = visibleCount !== 0;
-                noCourse.style.display = visibleCount !== 0 ? "none" : "";
+                setShown(noCourse, visibleCount === 0);
             }
 
             function setFilter(value) {
                 activeFilter = value;
-                filterButtons.forEach(btn =>
+                filtersBox.querySelectorAll(".filter-btn").forEach(btn =>
                     btn.classList.toggle("active", btn.dataset.filter === value)
                 );
             }
 
-            filterButtons.forEach(button => {
-                button.addEventListener("click", () => {
-                    setFilter(button.dataset.filter);
-                    filterCourses();
-                });
+            filtersBox.addEventListener("click", (e) => {
+                const btn = e.target.closest(".filter-btn");
+                if (!btn) return;
+                setFilter(btn.dataset.filter);
+                filterCourses();
             });
 
             searchInput.addEventListener("input", filterCourses);
+
+            // ---------- Page d'une matière ----------
+            function renderSubject() {
+                const card = findCard(currentSubject);
+                if (!card) return;
+
+                subjectTag.textContent = card.querySelector(".catalog-tag").textContent;
+                subjectTitle.textContent = card.querySelector("h3").textContent;
+                subjectDesc.textContent = card.querySelector("p").textContent;
+                setShown(subjectDelete, card.dataset.custom === "true");
+
+                const themes = getThemes(currentSubject);
+                themeGrid.textContent = "";
+
+                themes.forEach((theme, i) => {
+                    const item = document.createElement("article");
+                    item.className = "catalog-card";
+                    item.innerHTML =
+                        '<div class="catalog-card-top">' +
+                            '<div class="catalog-icon">▸</div>' +
+                            '<span class="catalog-number"></span>' +
+                        '</div>' +
+                        '<span class="catalog-tag">THÈME</span>' +
+                        '<h3></h3>' +
+                        '<p></p>' +
+                        '<div class="catalog-card-footer">' +
+                            '<span></span>' +
+                            '<button type="button" class="danger-link">Supprimer</button>' +
+                        '</div>';
+
+                    item.querySelector(".catalog-number").textContent = pad2(i + 1);
+                    item.querySelector("h3").textContent = theme.name;
+                    item.querySelector("footer span, .catalog-card-footer span").textContent =
+                        card.querySelector(".catalog-tag").textContent;
+                    item.querySelector(".danger-link").dataset.id = theme.id;
+
+                    const p = item.querySelector("p");
+                    if (theme.description) {
+                        p.textContent = theme.description;
+                    } else {
+                        p.remove();
+                    }
+
+                    themeGrid.append(item);
+                });
+
+                themeCount.textContent = themes.length;
+                themeLabel.textContent = themes.length > 1 ? "thèmes" : "thème";
+                setShown(themeEmpty, themes.length === 0);
+            }
+
+            function showCatalog() {
+                currentSubject = null;
+                setShown(subjectView, false);
+                setShown(hero, true);
+                setShown(library, true);
+                filterCourses();
+            }
+
+            function showSubject(id) {
+                if (!findCard(id)) return showCatalog();
+                currentSubject = id;
+                setShown(hero, false);
+                setShown(library, false);
+                setShown(subjectView, true);
+                renderSubject();
+                window.scrollTo(0, mainEl.offsetTop);
+            }
+
+            function setHash(value) {
+                try { location.hash = value; } catch (e) { /* ignoré */ }
+            }
+
+            function route() {
+                const match = /^#matiere-([\w-]+)$/.exec(location.hash);
+                if (match && findCard(match[1])) {
+                    if (currentSubject !== match[1]) showSubject(match[1]);
+                } else if (currentSubject) {
+                    showCatalog();
+                }
+            }
+
+            window.addEventListener("hashchange", route);
+
+            // « Consulter » ouvre la matière
+            grid.addEventListener("click", (e) => {
+                const link = e.target.closest(".catalog-link");
+                if (!link) return;
+                e.preventDefault();
+
+                const card = link.closest(".catalog-card");
+                showSubject(card.dataset.id);
+                setHash("matiere-" + card.dataset.id);
+            });
+
+            subjectBack.addEventListener("click", (e) => {
+                e.preventDefault();
+                showCatalog();
+                setHash("matieres");
+                window.scrollTo(0, mainEl.offsetTop);
+            });
 
             // ---------- Fenêtres ----------
             function openModal(modal, focusEl) {
@@ -1172,7 +1006,7 @@
                 if (e.key === "Escape") closeModals();
             });
 
-            // ---------- Créer un cours ----------
+            // ---------- Créer une matière ----------
             openCourseBtn.addEventListener("click", () => {
                 courseForm.reset();
                 courseError.hidden = true;
@@ -1185,7 +1019,7 @@
                 const title = document.getElementById("courseTitle").value.trim();
 
                 if (!title) {
-                    courseError.textContent = "Donne un titre à ton cours.";
+                    courseError.textContent = "Donne un nom à ta matière.";
                     courseError.hidden = false;
                     return;
                 }
@@ -1193,8 +1027,6 @@
                 const course = {
                     id: uid(),
                     title: title,
-                    category: document.getElementById("courseCategory").value,
-                    level: document.getElementById("courseLevel").value,
                     description: document.getElementById("courseDesc").value.trim(),
                     icon: ICONS[state.courses.length % ICONS.length]
                 };
@@ -1203,13 +1035,12 @@
                 saveState();
 
                 const card = buildCard(course);
-                addThemeBox(card);
-                renderThemes(card);
                 grid.append(card);
+                addFilterButton(course);
+                updateThemeCount(card);
 
                 closeModals();
 
-                // On réaffiche tout pour que le nouveau cours soit visible
                 searchInput.value = "";
                 setFilter("all");
                 renumber();
@@ -1219,52 +1050,49 @@
                 card.scrollIntoView({ behavior: "smooth", block: "center" });
             });
 
-            // ---------- Créer un thème / supprimer ----------
-            grid.addEventListener("click", (e) => {
-                const btn = e.target.closest("button");
-                if (!btn) return;
-
-                const card = btn.closest(".catalog-card");
-                if (!card) return;
-
-                if (btn.classList.contains("theme-add")) {
-                    themeTarget = card;
-                    themeForm.reset();
-                    themeError.hidden = true;
-                    themeModalCourse.textContent =
-                        "Cours : " + card.querySelector("h3").textContent;
-                    openModal(themeModal, document.getElementById("themeName"));
+            // ---------- Supprimer une matière créée par l'utilisateur ----------
+            subjectDelete.addEventListener("click", () => {
+                // Double clic de sécurité : le 1er clic demande confirmation
+                if (!subjectDelete.dataset.armed) {
+                    subjectDelete.dataset.armed = "1";
+                    subjectDelete.textContent = "Confirmer la suppression ?";
+                    setTimeout(() => {
+                        delete subjectDelete.dataset.armed;
+                        subjectDelete.textContent = "Supprimer la matière";
+                    }, 3000);
                     return;
                 }
 
-                if (btn.classList.contains("theme-del")) {
-                    const themes = state.themes[card.dataset.id] || [];
-                    themes.splice(Number(btn.dataset.index), 1);
-                    state.themes[card.dataset.id] = themes;
-                    saveState();
-                    renderThemes(card);
-                    filterCourses();
-                    return;
-                }
+                const id = currentSubject;
+                const card = findCard(id);
+                if (!card || card.dataset.custom !== "true") return;
 
-                if (btn.classList.contains("course-del")) {
-                    // Double clic de sécurité : 1er clic = confirmation
-                    if (btn.dataset.armed) {
-                        state.courses = state.courses.filter(c => c.id !== card.dataset.id);
-                        delete state.themes[card.dataset.id];
-                        saveState();
-                        card.remove();
-                        renumber();
-                        filterCourses();
-                    } else {
-                        btn.dataset.armed = "1";
-                        btn.textContent = "Confirmer ?";
-                        setTimeout(() => {
-                            delete btn.dataset.armed;
-                            btn.textContent = "Supprimer";
-                        }, 3000);
-                    }
-                }
+                state.courses = state.courses.filter(c => c.id !== id);
+                delete state.themes[id];
+                saveState();
+
+                card.remove();
+                const filterBtn = filtersBox.querySelector('.filter-btn[data-filter="' + id + '"]');
+                if (filterBtn) filterBtn.remove();
+                if (activeFilter === id) setFilter("all");
+
+                delete subjectDelete.dataset.armed;
+                subjectDelete.textContent = "Supprimer la matière";
+
+                renumber();
+                showCatalog();
+                setHash("matieres");
+            });
+
+            // ---------- Créer / supprimer un thème ----------
+            openThemeBtn.addEventListener("click", () => {
+                if (!currentSubject) return;
+                themeForm.reset();
+                themeError.hidden = true;
+                themeModalCourse.textContent =
+                    "Matière : " + findCard(currentSubject).querySelector(".catalog-tag").textContent +
+                    " — " + findCard(currentSubject).querySelector("h3").textContent;
+                openModal(themeModal, document.getElementById("themeName"));
             });
 
             themeForm.addEventListener("submit", (e) => {
@@ -1278,269 +1106,41 @@
                     return;
                 }
 
-                if (!themeTarget) return;
+                if (!currentSubject) return;
 
-                const id = themeTarget.dataset.id;
-                state.themes[id] = state.themes[id] || [];
-                state.themes[id].push(name);
-                saveState();
+                const list = getThemes(currentSubject).concat({
+                    id: uid(),
+                    name: name,
+                    description: document.getElementById("themeDesc").value.trim()
+                });
 
-                renderThemes(themeTarget);
+                setThemes(currentSubject, list);
+                updateThemeCount(findCard(currentSubject));
+                renderSubject();
                 closeModals();
-                filterCourses();
+            });
+
+            themeGrid.addEventListener("click", (e) => {
+                const btn = e.target.closest(".danger-link");
+                if (!btn || !currentSubject) return;
+
+                const list = getThemes(currentSubject).filter(t => t.id !== btn.dataset.id);
+                setThemes(currentSubject, list);
+                updateThemeCount(findCard(currentSubject));
+                renderSubject();
             });
 
             // ---------- Démarrage ----------
-            grid.querySelectorAll(".catalog-card").forEach((card, i) => {
-                if (!card.dataset.id) card.dataset.id = "base-" + (i + 1);
+            state.courses.forEach(course => {
+                grid.append(buildCard(course));
+                addFilterButton(course);
             });
 
-            state.courses.forEach(course => grid.append(buildCard(course)));
-
-            grid.querySelectorAll(".catalog-card").forEach(card => {
-                addThemeBox(card);
-                renderThemes(card);
-            });
+            grid.querySelectorAll(".catalog-card").forEach(updateThemeCount);
 
             renumber();
             filterCourses();
-        })();
-    </script>
-
-
-    <!-- ================================================= -->
-    <!--                 SCRIPT DOSSIERS                   -->
-    <!-- ================================================= -->
-
-    <script>
-        (function () {
-            const STORAGE_KEY = "netrevision-folders";
-
-            const plusBtn = document.getElementById("foldersPlus");
-            const menu = document.getElementById("foldersMenu");
-            const subfolderBtn = document.getElementById("subfolderBtn");
-            const form = document.getElementById("foldersForm");
-            const nameInput = document.getElementById("folderName");
-            const parentSelect = document.getElementById("folderParent");
-            const cancelBtn = document.getElementById("folderCancel");
-            const tree = document.getElementById("folderTree");
-            const emptyMsg = document.getElementById("foldersEmpty");
-
-            let folders = load();       // [{ id, name, parentId }]
-            let mode = "folder";        // "folder" ou "subfolder"
-            let selectedId = null;
-            const collapsed = new Set();
-
-            /* ---------- Sauvegarde (localStorage, sans erreur si indisponible) ---------- */
-            function load() {
-                try {
-                    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
-                    return Array.isArray(data) ? data : [];
-                } catch (e) {
-                    return [];
-                }
-            }
-
-            function save() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(folders));
-                } catch (e) { /* stockage indisponible : on ignore */ }
-            }
-
-            const newId = () =>
-                Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-
-            const childrenOf = (parentId) =>
-                folders.filter(f => f.parentId === parentId);
-
-            /* ---------- Affichage de l'arborescence ---------- */
-            function buildList(parentId) {
-                const ul = document.createElement("ul");
-
-                childrenOf(parentId).forEach(folder => {
-                    const children = childrenOf(folder.id);
-                    const isCollapsed = collapsed.has(folder.id);
-
-                    const li = document.createElement("li");
-                    const row = document.createElement("div");
-                    row.className = "folder-row";
-
-                    // Flèche pour plier / déplier
-                    const toggle = document.createElement("button");
-                    toggle.type = "button";
-                    toggle.className = "folder-toggle";
-                    toggle.textContent = isCollapsed ? "▸" : "▾";
-                    toggle.disabled = children.length === 0;
-                    toggle.setAttribute("aria-label", "Plier ou déplier");
-                    toggle.addEventListener("click", () => {
-                        if (collapsed.has(folder.id)) collapsed.delete(folder.id);
-                        else collapsed.add(folder.id);
-                        render();
-                    });
-
-                    // Nom du dossier (cliquable pour le sélectionner)
-                    const name = document.createElement("button");
-                    name.type = "button";
-                    name.className = "folder-name" + (folder.id === selectedId ? " selected" : "");
-                    name.textContent = (children.length ? "📂 " : "📁 ") + folder.name;
-                    name.addEventListener("click", () => {
-                        selectedId = selectedId === folder.id ? null : folder.id;
-                        render();
-                    });
-
-                    // Suppression en deux clics (pas de confirm())
-                    const del = document.createElement("button");
-                    del.type = "button";
-                    del.className = "folder-delete";
-                    del.textContent = "×";
-                    del.setAttribute("aria-label", "Supprimer le dossier " + folder.name);
-                    let timer;
-                    del.addEventListener("click", () => {
-                        if (del.classList.contains("confirm")) {
-                            deleteFolder(folder.id);
-                        } else {
-                            del.classList.add("confirm");
-                            del.textContent = "Supprimer ?";
-                            timer = setTimeout(() => {
-                                del.classList.remove("confirm");
-                                del.textContent = "×";
-                            }, 3000);
-                        }
-                    });
-
-                    row.append(toggle, name, del);
-                    li.appendChild(row);
-
-                    if (children.length && !isCollapsed) {
-                        li.appendChild(buildList(folder.id));
-                    }
-
-                    ul.appendChild(li);
-                });
-
-                return ul;
-            }
-
-            function render() {
-                tree.innerHTML = "";
-
-                const roots = buildList(null);
-                while (roots.firstChild) tree.appendChild(roots.firstChild);
-
-                emptyMsg.hidden = folders.length > 0;
-                subfolderBtn.disabled = folders.length === 0;
-            }
-
-            /* ---------- Liste déroulante « dossier parent » ---------- */
-            function fillParentSelect() {
-                parentSelect.innerHTML = "";
-
-                const addOptions = (parentId, depth) => {
-                    childrenOf(parentId).forEach(folder => {
-                        const option = document.createElement("option");
-                        option.value = folder.id;
-                        option.textContent = "— ".repeat(depth) + folder.name;
-                        parentSelect.appendChild(option);
-                        addOptions(folder.id, depth + 1);
-                    });
-                };
-                addOptions(null, 0);
-
-                if (selectedId && folders.some(f => f.id === selectedId)) {
-                    parentSelect.value = selectedId;
-                }
-            }
-
-            /* ---------- Actions ---------- */
-            function deleteFolder(id) {
-                // Supprime le dossier et tous ses sous-dossiers
-                const toRemove = new Set([id]);
-                let changed = true;
-                while (changed) {
-                    changed = false;
-                    folders.forEach(f => {
-                        if (f.parentId && toRemove.has(f.parentId) && !toRemove.has(f.id)) {
-                            toRemove.add(f.id);
-                            changed = true;
-                        }
-                    });
-                }
-                folders = folders.filter(f => !toRemove.has(f.id));
-                if (toRemove.has(selectedId)) selectedId = null;
-                save();
-                render();
-            }
-
-            function openForm(newMode) {
-                mode = newMode;
-                closeMenu();
-
-                const isSub = mode === "subfolder";
-                nameInput.placeholder = isSub ? "Nom du sous-dossier" : "Nom du dossier";
-                parentSelect.hidden = !isSub;
-                if (isSub) fillParentSelect();
-
-                form.hidden = false;
-                nameInput.value = "";
-                nameInput.focus();
-            }
-
-            function closeForm() {
-                form.hidden = true;
-                nameInput.value = "";
-            }
-
-            function closeMenu() {
-                menu.hidden = true;
-                plusBtn.setAttribute("aria-expanded", "false");
-            }
-
-            /* ---------- Événements ---------- */
-            plusBtn.addEventListener("click", (event) => {
-                event.stopPropagation();
-                const open = menu.hidden;
-                menu.hidden = !open;
-                plusBtn.setAttribute("aria-expanded", String(open));
-            });
-
-            menu.addEventListener("click", (event) => {
-                const button = event.target.closest("button[data-action]");
-                if (!button || button.disabled) return;
-                openForm(button.dataset.action);
-            });
-
-            document.addEventListener("click", (event) => {
-                if (!menu.hidden && !menu.contains(event.target)) closeMenu();
-            });
-
-            document.addEventListener("keydown", (event) => {
-                if (event.key === "Escape") {
-                    closeMenu();
-                    closeForm();
-                }
-            });
-
-            cancelBtn.addEventListener("click", closeForm);
-
-            form.addEventListener("submit", (event) => {
-                event.preventDefault();
-
-                const name = nameInput.value.trim();
-                if (!name) return;
-
-                const parentId = mode === "subfolder" ? parentSelect.value || null : null;
-
-                folders.push({ id: newId(), name: name, parentId: parentId });
-
-                if (parentId) collapsed.delete(parentId);
-
-                save();
-                render();
-                closeForm();
-            });
-
-            // Affichage initial
-            render();
+            route();
         })();
     </script>
 
